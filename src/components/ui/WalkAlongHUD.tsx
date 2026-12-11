@@ -331,7 +331,7 @@ export function WalkAlongHUD({
         <div className="mx-auto flex flex-col items-center text-center sm:mx-0">
           {showScrollHint && (
             <div className="flex flex-col items-center gap-2 transition-opacity duration-700">
-              <span className="text-[10px] font-medium tracking-[0.26em] uppercase text-zinc-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              <span className="wa-globe-control rounded-full px-4 py-2 text-[10px] font-bold tracking-[0.2em] uppercase">
                 Scroll to approach India
               </span>
               <div className="wa-globe-control flex h-7 w-7 items-center justify-center rounded-full">
