@@ -19,7 +19,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
   const regions = Object.values(REGION_METADATA).sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#020308] text-zinc-100">
+    <div className="wa-fallback relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
       {/* Deep Space Ambient Glow */}
       <div
         aria-hidden
@@ -27,28 +27,28 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
       />
 
       {/* Top Navigation */}
-      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-8">
+      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-5 py-5 sm:px-8">
         <div>
-          <span className="text-[10px] font-medium tracking-[0.28em] uppercase text-[#e5c158]">
+          <span className="text-[10px] font-bold tracking-[0.24em] uppercase text-[#bf684d]">
             Explore India
           </span>
-          <h1 className="mt-0.5 font-serif text-xl tracking-[0.24em] uppercase text-[#faf6ea] sm:text-2xl">
+          <h1 className="mt-0.5 font-serif text-2xl tracking-[0.04em] text-[#213b33] sm:text-3xl">
             WALKABOUT
           </h1>
         </div>
         <button
           type="button"
           onClick={() => setIsSearchOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-[#e5c158]/40 bg-[#060912]/80 px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#faf6ea] backdrop-blur-md hover:border-[#f5d061]"
+          className="wa-primary-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-semibold tracking-[0.1em] uppercase"
         >
-          <Search className="h-3.5 w-3.5 text-[#f5d061]" />
+          <Search className="h-3.5 w-3.5 text-[#bf684d]" />
           <span>Explore Destinations</span>
         </button>
       </header>
 
       {/* Spherical Satellite Fallback Representation */}
       <div className="relative z-10 flex max-w-4xl flex-col items-center px-6 pt-24 pb-16 text-center">
-        <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border border-[#6cb2ff]/35 shadow-[0_0_80px_rgba(64,145,255,0.28),inset_-24px_-18px_50px_rgba(0,0,0,0.85)] sm:h-80 sm:w-80">
+        <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border border-[#315b49]/35 shadow-[0_0_80px_rgba(49,91,73,0.18),inset_-24px_-18px_50px_rgba(0,0,0,0.85)] sm:h-80 sm:w-80">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/textures/india-4k-relief.jpg"
@@ -58,7 +58,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,transparent_40%,rgba(2,4,10,0.8)_100%)]" />
         </div>
 
-        <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#e5c158]/30 bg-[#e5c158]/10 px-3.5 py-1 text-[10px] tracking-[0.18em] uppercase text-[#f5d061]">
+        <div className="wa-fallback-pill mt-7 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold tracking-[0.18em] uppercase">
           <Compass className="h-3 w-3" />
           <span>Compatibility Satellite Mode</span>
         </div>
@@ -78,10 +78,10 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
               key={region.name}
               type="button"
               onClick={() => router.push(`/india/${slugify(region.name)}`)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
+              className={`wa-region-pill inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
                 selectedRegion === region.name
-                  ? "border-[#f5d061] bg-[#e5c158]/20 text-[#ffe38e]"
-                  : "border-white/12 bg-white/[0.04] text-zinc-200 hover:border-[#e5c158]/50 hover:text-[#f5d061]"
+                  ? "border-[#bf684d] bg-[#315b49]/20 text-[#1f4236]"
+                  : "border-white/12 bg-white/[0.04] text-zinc-200 hover:border-[#315b49]/50 hover:text-[#bf684d]"
               }`}
             >
               <MapPin className="h-3 w-3 text-[#d4af37]" />
