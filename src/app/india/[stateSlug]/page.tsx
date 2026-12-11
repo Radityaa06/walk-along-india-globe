@@ -8,8 +8,6 @@ import { DiscoveryHeader } from "@/components/discovery/DiscoveryHeader";
 import { StateExplorer } from "@/components/discovery/StateExplorer";
 import { slugify } from "@/lib/slugs";
 
-export const dynamicParams = false;
-
 type StatePageProps = {
   params: Promise<{ stateSlug: string }>;
 };
