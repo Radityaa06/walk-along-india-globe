@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
   // serve the generated routes without a Next.js server runtime.
   output: "export",
   trailingSlash: true,
-  cacheComponents: true,
   images: {
     // Cloudflare Pages static hosting has no Next.js image-optimization server.
     unoptimized: true,
@@ -22,7 +21,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
