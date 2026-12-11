@@ -117,7 +117,7 @@ export function DestinationSearchDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close destination search"
-            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 transition hover:border-[#315b49]/40 hover:text-white"
+            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 transition hover:border-[#315b49]/40 hover:text-[#bf684d]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -203,8 +203,8 @@ export function DestinationSearchDrawer({
                 onClick={() => setActiveCategory(category)}
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase transition ${
                   active
-                    ? "border border-[#bf684d]/60 bg-[#315b49]/20 text-[#1f4236]"
-                    : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-zinc-200"
+                    ? "wa-filter-active border border-[#315b49]/30 bg-[#dfe7dc] text-[#1f4236]"
+                    : "border border-[#ded8cb] bg-[#f9f6ef] text-[#6e766d] hover:border-[#bf684d] hover:text-[#213b33]"
                 }`}
               >
                 {category}
