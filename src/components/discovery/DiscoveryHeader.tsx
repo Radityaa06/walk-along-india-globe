@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
+import { ArrowUpRight, Compass } from "lucide-react";
 
 interface DiscoveryHeaderProps {
   currentLabel?: string;
@@ -7,35 +7,37 @@ interface DiscoveryHeaderProps {
 
 export function DiscoveryHeader({ currentLabel }: DiscoveryHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-white/8 bg-[#070a11]/85 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <header className="wa-site-header sticky top-0 z-30 border-b">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="WalkAbout home">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d8bd79]/35 bg-[#d8bd79]/10 text-[#e8d39a] transition group-hover:bg-[#d8bd79]/20">
-            <Compass className="h-5 w-5" />
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#244b3b] text-[#fffdf8] shadow-[0_8px_20px_rgba(31,66,54,0.18)] transition group-hover:-rotate-3">
+            <Compass className="h-5 w-5" strokeWidth={1.7} />
+            <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#fffdf8] bg-[#bf684d]" />
           </span>
           <span className="min-w-0">
-            <span className="block font-serif text-lg tracking-[0.16em] text-[#f8f2e4] sm:text-xl">
-              WALKABOUT
+            <span className="block font-serif text-[23px] leading-none tracking-[0.025em] text-[#213b33]">
+              WalkAbout
             </span>
-            <span className="block truncate text-[9px] tracking-[0.2em] text-[#b7a77d] uppercase">
-              Explore India. Your Way.
+            <span className="mt-1 block text-[9px] font-semibold tracking-[0.2em] text-[#788176] uppercase">
+              An atlas for the curious
             </span>
           </span>
         </Link>
 
         <div className="flex items-center gap-3">
           {currentLabel && (
-            <span className="hidden max-w-44 truncate text-xs text-zinc-400 sm:block">
+            <span className="hidden max-w-52 truncate rounded-full border border-[#ded8cb] bg-[#f9f6ef] px-3 py-1.5 text-[11px] font-medium text-[#617066] md:block">
               {currentLabel}
             </span>
           )}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-2 text-xs text-zinc-200 transition hover:border-[#d8bd79]/50 hover:text-[#f1dca3]"
+            className="wa-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">India globe</span>
+            <Compass className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Explore the globe</span>
             <span className="sm:hidden">Globe</span>
+            <ArrowUpRight className="hidden h-3 w-3 sm:block" />
           </Link>
         </div>
       </div>
