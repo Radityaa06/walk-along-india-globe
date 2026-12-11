@@ -126,7 +126,7 @@ export function WalkAlongHUD({
 
       {/* Top Bar */}
       <header className="relative z-10 flex items-start justify-between gap-4 p-5 sm:p-8">
-        {/* WALK ALONG Brand Identity */}
+        {/* WalkAbout brand identity */}
         <div className="pointer-events-auto select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           <div className="flex items-center gap-3">
             <span className="h-px w-6 bg-gradient-to-r from-[#f5d061] to-transparent" />
@@ -135,7 +135,7 @@ export function WalkAlongHUD({
             </span>
           </div>
           <h1 className="mt-1 font-serif text-xl font-normal tracking-[0.24em] uppercase text-[#faf6ea] sm:text-2xl">
-            WALK ALONG
+            WALKABOUT
           </h1>
         </div>
 

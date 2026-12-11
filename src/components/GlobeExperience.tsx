@@ -77,7 +77,8 @@ const GL_CONFIG = {
   stencil: false,
 };
 
-const DPR_RANGE: [number, number] = [1, 2];
+// Cap high-density displays to avoid excessive fill-rate cost in the shader-heavy globe.
+const DPR_RANGE: [number, number] = [1, 1.5];
 const BG_COLOR_ARGS: [string] = ["#020308"];
 const CANVAS_WRAPPER_STYLE: React.CSSProperties = { transform: "translateZ(0)" };
 
@@ -96,6 +97,8 @@ interface GlobeCanvasProps {
   onTelemetryFrame: (telemetry: CameraTelemetry) => void;
   onUserInteracted: () => void;
   onReady: () => void;
+  onContextLost: () => void;
+  onContextRestored: () => void;
 }
 
 const GlobeCanvas = React.memo(function GlobeCanvas({
@@ -113,6 +116,8 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
   onTelemetryFrame,
   onUserInteracted,
   onReady,
+  onContextLost,
+  onContextRestored,
 }: GlobeCanvasProps) {
   return (
     <div style={CANVAS_WRAPPER_STYLE} className="fixed inset-0 z-0">
@@ -123,8 +128,14 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
         onCreated={({ gl }) => {
           const canvas = gl.domElement;
           canvas.style.cursor = "auto";
-          canvas.addEventListener("webglcontextlost", (e) => {
-            e.preventDefault();
+          canvas.addEventListener("webglcontextlost", (event) => {
+            // Prevent the browser from permanently discarding the context; show the
+            // compatibility view until WebGL reports that it has recovered.
+            event.preventDefault();
+            onContextLost();
+          });
+          canvas.addEventListener("webglcontextrestored", () => {
+            onContextRestored();
           });
         }}
         className="h-full w-full touch-none"
@@ -165,10 +176,10 @@ function SpaceLoader({ visible }: { visible: boolean }) {
     >
       <div className="h-12 w-12 animate-pulse rounded-full border border-[#e5c158]/35 bg-[radial-gradient(circle_at_35%_35%,rgba(90,165,255,0.45),rgba(5,10,24,0.95))] shadow-[0_0_40px_rgba(76,168,255,0.25)]" />
       <p className="mt-5 font-serif text-sm tracking-[0.32em] uppercase text-[#e5c158]/90">
-        WALK ALONG
+        WALKABOUT
       </p>
       <p className="mt-1.5 text-[10px] tracking-[0.22em] uppercase text-zinc-500">
-        Initializing 4K Orbital View
+        Explore India. Your Way.
       </p>
     </div>
   );
@@ -193,6 +204,7 @@ export function GlobeExperience() {
   );
   const [sceneMounted, setSceneMounted] = useState(false);
   const [loaderUnmounted, setLoaderUnmounted] = useState(false);
+  const [webglContextLost, setWebglContextLost] = useState(false);
 
   useEffect(() => {
     if (!sceneMounted) return;
@@ -406,13 +418,26 @@ export function GlobeExperience() {
     setSceneMounted(true);
   }, []);
 
+  const handleWebGLContextLost = useCallback(() => {
+    setWebglContextLost(true);
+  }, []);
+
+  const handleWebGLContextRestored = useCallback(() => {
+    setWebglContextLost(false);
+  }, []);
+
   if (webglReady === false) {
-    return <WebGLFallback />;
+    return <WebGLFallback reason="unsupported" />;
   }
 
   return (
-    <WebGLErrorBoundary fallback={<WebGLFallback />}>
+    <WebGLErrorBoundary fallback={<WebGLFallback reason="render-error" />}>
       <main className="relative h-screen w-screen overflow-hidden bg-[#020308] select-none">
+        {webglContextLost && (
+          <div className="fixed inset-0 z-[60]">
+            <WebGLFallback reason="context-lost" />
+          </div>
+        )}
         {!loaderUnmounted && <SpaceLoader visible={!sceneMounted || webglReady === null} />}
 
         {webglReady && (
@@ -431,6 +456,8 @@ export function GlobeExperience() {
             onTelemetryFrame={handleTelemetryFrame}
             onUserInteracted={handleUserInteracted}
             onReady={handleSceneReady}
+            onContextLost={handleWebGLContextLost}
+            onContextRestored={handleWebGLContextRestored}
           />
         )}
 

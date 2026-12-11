@@ -6,7 +6,9 @@ import { REGION_METADATA } from "@/data/destinations";
 import { DestinationSearchDrawer } from "@/components/ui/DestinationSearchDrawer";
 import type { Destination } from "@/types/india";
 
-export function WebGLFallback() {
+type WebGLFallbackProps = { reason?: "unsupported" | "context-lost" | "render-error" };
+
+export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {}) {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -28,7 +30,7 @@ export function WebGLFallback() {
             Explore India
           </span>
           <h1 className="mt-0.5 font-serif text-xl tracking-[0.24em] uppercase text-[#faf6ea] sm:text-2xl">
-            WALK ALONG
+            WALKABOUT
           </h1>
         </div>
         <button
@@ -59,8 +61,11 @@ export function WebGLFallback() {
         </div>
 
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-300">
-          Your device is running without 3D WebGL acceleration. Select any of India&apos;s 28
-          States or 8 Union Territories below to explore destinations.
+          {reason === "unsupported"
+            ? "This browser or device does not provide 3D WebGL acceleration. You can still explore all 28 states and 8 Union Territories in compatibility mode."
+            : reason === "context-lost"
+              ? "The browser interrupted the 3D graphics context. Your destination discovery remains available in compatibility mode while the globe attempts to recover."
+              : "The 3D view encountered a rendering error. Continue exploring India in compatibility mode instead of seeing a blank screen."}
         </p>
 
         {/* Interactive 36 Region Pills */}

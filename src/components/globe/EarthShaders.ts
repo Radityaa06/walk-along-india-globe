@@ -66,8 +66,8 @@ export const EARTH_FRAGMENT_SHADER = /* glsl */ `
       vec3 indiaTex = texture2D(uIndiaDetailMap, clampedUv).rgb;
 
       // Soft edge feathering across both land & ocean bathymetry
-      float featherX = smoothstep(0.0, 0.12, indiaUv.x) * smoothstep(1.0, 0.88, indiaUv.x);
-      float featherY = smoothstep(0.0, 0.12, indiaUv.y) * smoothstep(1.0, 0.88, indiaUv.y);
+      float featherX = smoothstep(0.0, 0.12, indiaUv.x) * (1.0 - smoothstep(0.88, 1.0, indiaUv.x));
+      float featherY = smoothstep(0.0, 0.12, indiaUv.y) * (1.0 - smoothstep(0.88, 1.0, indiaUv.y));
       float patchWeight = featherX * featherY * uDetailBlend;
 
       // Crisp 4K satellite land & bathymetry blend
@@ -121,7 +121,7 @@ export const EARTH_FRAGMENT_SHADER = /* glsl */ `
 
     // Night side city lights
     vec3 nightLights = texture2D(uNightMap, vUv).rgb;
-    float nightMask = smoothstep(0.08, -0.24, sphereNdotL);
+    float nightMask = 1.0 - smoothstep(-0.24, 0.08, sphereNdotL);
     litColor += nightLights * vec3(1.15, 0.88, 0.52) * nightMask * 0.85;
 
     // Atmospheric Rayleigh limb scatter
