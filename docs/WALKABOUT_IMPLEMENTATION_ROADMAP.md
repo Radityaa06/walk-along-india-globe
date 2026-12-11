@@ -141,6 +141,44 @@ Use consistent structured sections: overview, photos with attribution, location,
 - Unknown state, city, and destination slugs return a not-found response.
 - City pages distinguish city content from destinations listed for the wider state.
 
+## Phase 2.1 — Photo-led Tamil Nadu city guides delivered
+
+**Status:** Implemented on `feat/walkabout-phase-2-1-photo-led-tamilnadu-guides`.
+
+### Delivered
+
+- Redesigned the four Tamil Nadu city pages as editorial discovery pages with a photo-led hero, distinct city positioning, state context, attraction cards, and local food cards.
+- Added eleven source-linked attraction and excursion detail pages:
+  - Thanjavur: Brihadeeswarar Temple, Thanjavur Maratha Palace, Saraswathi Mahal Library.
+  - Madurai: Meenakshi Amman Temple, Thirumalai Nayak Palace.
+  - Tirunelveli: Nellaiappar Temple, Agastiyar Falls / Papanasam, Manimuthar Waterfalls.
+  - Ooty: Doddabetta Peak, Government Botanical Garden, Nilgiri Mountain Railway.
+- Added five food detail pages:
+  - Thanjavur: Thavala Adai.
+  - Madurai: Jigarthanda and Kari Dosai.
+  - Tirunelveli: Tirunelveli Halwa.
+  - Ooty: Ooty Varkey.
+- Added ten Wikimedia Commons photographs with visible creator, source-file, and Creative Commons licence attribution.
+- Added image host allow-list entries for the two Wikimedia image hosts used by the selected thumbnails.
+- Added a source register at `docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md`.
+
+### Editorial safeguards
+
+- Official district / specialist sources are linked from the relevant place pages.
+- Papanasam / Agastiyar Falls and Manimuthar Falls are explicitly described as regional day trips, not city-centre attractions. The Tirunelveli District page is the source for the approximate distances.
+- The state-wide destination catalogue remains separately labelled; it is not presented as though every listed place is inside the selected city.
+- No unverified restaurant, hotel, shop, opening hour, ticket price, rating, review, route ETA, or availability is fabricated.
+- Where a suitable licensed photograph was not established, the interface displays a designed editorial fallback instead of an unrelated stock image.
+- Ooty Varkey's GI status is linked to the Intellectual Property India application record; that status does not imply that every seller is an authorised producer.
+
+### Remaining before broader city expansion
+
+- Check every image URL and responsive crop in real desktop/mobile browsers.
+- Confirm photo credits remain readable at all breakpoints.
+- Review editorial copy and source links with local subject-matter review before public launch.
+- Expand image and attraction coverage only when the exact subject and reuse licence are verified.
+- Connect the content records to a versioned editorial workflow in Phase 3.
+
 ## Phase 3 — Establish trustworthy content and data infrastructure
 
 **Goal:** Replace static-only destination content with a maintainable source of truth.
