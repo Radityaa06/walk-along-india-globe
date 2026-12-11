@@ -75,10 +75,10 @@ const photos = {
     licenseUrl: CC_BY_SA_4,
   },
   nayak: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Thirumalai_Nayakar_Mahal%2CMadurai.jpg/960px-Thirumalai_Nayakar_Mahal%2CMadurai.jpg",
+    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Thirumalai_Nayakkar_Mahal.jpg/960px-Thirumalai_Nayakkar_Mahal.jpg",
     alt: "Thirumalai Nayak Palace in Madurai",
-    creator: "Senthiltsk",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Thirumalai_Nayakar_Mahal,Madurai.jpg",
+    creator: "Vinay Datta",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Thirumalai_Nayakkar_Mahal.jpg",
     license: "CC BY-SA 4.0",
     licenseUrl: CC_BY_SA_4,
   },
