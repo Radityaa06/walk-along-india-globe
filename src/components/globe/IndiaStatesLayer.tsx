@@ -675,11 +675,11 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       <group ref={destMarkerGroupRef} visible={false}>
         <mesh>
           <circleGeometry args={DEST_DOT_ARGS} />
-          <meshBasicMaterial color=#bf684d />
+          <meshBasicMaterial color="#bf684d" />
         </mesh>
         <mesh ref={destRingMeshRef}>
           <ringGeometry args={DEST_RING_ARGS} />
-          <meshBasicMaterial color=#d6a457 transparent opacity={0.85} depthWrite={false} />
+          <meshBasicMaterial color="#d6a457" transparent opacity={0.85} depthWrite={false} />
         </mesh>
       </group>
     </group>
