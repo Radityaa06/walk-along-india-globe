@@ -10,16 +10,16 @@ type EditorialDetailProps =
 
 function SourceList({ sources }: { sources: EditorialSource[] }) {
   return (
-    <div className="mt-4 space-y-2">
+    <div className="mt-4 space-y-3">
       {sources.map((source) => (
         <a
           key={source.url}
           href={source.url}
           target="_blank"
           rel="noreferrer"
-          className="flex items-start gap-2 text-xs leading-5 text-zinc-400 transition hover:text-[#e8d39a]"
+          className="flex items-start gap-2.5 text-[13px] leading-6 text-[#617066] transition hover:text-[#bf684d]"
         >
-          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d8bd79]" />
+          <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#bf684d]" />
           <span>{source.label}</span>
         </a>
       ))}
@@ -35,36 +35,36 @@ export function EditorialDetail(props: EditorialDetailProps) {
   const visitNote = "tryNote" in item ? item.tryNote : item.planningNote;
 
   return (
-    <main className="min-h-screen bg-[#070a11] text-zinc-100">
+    <main className="wa-page min-h-screen">
       <DiscoveryHeader currentLabel={item.title} />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-7 sm:px-8 sm:pt-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
-          <Link href="/" className="hover:text-[#e8d39a]">India globe</Link>
+      <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-6 sm:px-8 sm:pt-9">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#7d8379]">
+          <Link href="/" className="transition hover:text-[#bf684d]">India globe</Link>
           <span>/</span>
-          <Link href="/india/tamil-nadu" className="hover:text-[#e8d39a]">Tamil Nadu</Link>
+          <Link href="/india/tamil-nadu" className="transition hover:text-[#bf684d]">Tamil Nadu</Link>
           <span>/</span>
-          <Link href={cityHref} className="hover:text-[#e8d39a]">{item.cityName}</Link>
+          <Link href={cityHref} className="transition hover:text-[#bf684d]">{item.cityName}</Link>
           <span>/</span>
-          <span className="text-zinc-300">{item.title}</span>
+          <span className="text-[#213b33]">{item.title}</span>
         </nav>
 
-        <section className="relative mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#26364b] via-[#131e2c] to-[#090d15] p-6 sm:p-10">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-white/10" />
+        <section className="wa-hero relative mt-6 overflow-hidden rounded-[2rem] border p-5 sm:p-10">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full border border-[#315b49]/10" />
           <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.88fr)] lg:items-center">
             <div>
-              <span className="inline-flex items-center rounded-full border border-[#d8bd79]/30 bg-[#d8bd79]/10 px-3 py-1.5 text-[10px] tracking-[0.17em] text-[#e8d39a] uppercase">
+              <span className="wa-pill inline-flex items-center rounded-full border px-3 py-1.5 text-[10px] font-bold tracking-[0.17em] uppercase">
                 {isFood ? "Taste the region" : "Explore the place"} · {item.cityName}
               </span>
-              <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[0.98] text-[#faf4e7] sm:text-6xl">
+              <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[0.98] text-[#18372e] sm:text-6xl">
                 {item.title}
               </h1>
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-300">{item.summary}</p>
+              <p className="mt-5 max-w-2xl text-[15px] leading-7 text-[#52645a]">{item.summary}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href={cityHref} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/10 px-4 py-2.5 text-xs text-zinc-200 transition hover:border-[#d8bd79]/40 hover:text-[#e8d39a]">
+                <Link href={cityHref} className="wa-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold">
                   <ArrowLeft className="h-3.5 w-3.5" /> Back to {item.cityName}
                 </Link>
-                <a href={item.sources[0]?.url ?? cityHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#e2c783] px-4 py-2.5 text-xs font-semibold text-[#17140d] transition hover:bg-[#f0dca9]">
+                <a href={item.sources[0]?.url ?? cityHref} target="_blank" rel="noreferrer" className="wa-primary-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold">
                   View source <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -72,9 +72,9 @@ export function EditorialDetail(props: EditorialDetailProps) {
             {item.photo ? (
               <EditorialImage photo={item.photo} aspect="hero" />
             ) : (
-              <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-[#d8bd79]/20 bg-gradient-to-br from-[#31425a] to-[#111722]">
-                <BookOpen className="h-12 w-12 text-[#d8bd79]/80" />
-                <span className="absolute bottom-5 text-[9px] tracking-[0.18em] text-zinc-400 uppercase">
+              <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[1.4rem] border border-[#ded8cb] bg-[linear-gradient(135deg,#e5ebe1,#f6eee2)]">
+                <BookOpen className="h-12 w-12 text-[#315b49]/70" strokeWidth={1.3} />
+                <span className="absolute bottom-5 text-[9px] font-semibold tracking-[0.18em] text-[#7d8379] uppercase">
                   Editorial artwork pending
                 </span>
               </div>
@@ -82,24 +82,24 @@ export function EditorialDetail(props: EditorialDetailProps) {
           </div>
         </section>
 
-        <section className="mt-9 grid gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <article className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#d8bd79] uppercase">
+        <section className="mt-9 grid gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <article className="wa-card rounded-[1.4rem] p-6 sm:p-9">
+            <p className="wa-kicker text-[10px] font-bold tracking-[0.2em] uppercase">
               {isFood ? "The food story" : "Place story"}
             </p>
-            <div className="mt-4 space-y-4">
+            <div className="mt-5 max-w-3xl space-y-5">
               {paragraphs.map((paragraph, index) => (
-                <p key={index} className="text-sm leading-7 text-zinc-300">{paragraph}</p>
+                <p key={index} className="text-[15px] leading-8 text-[#52645a]">{paragraph}</p>
               ))}
             </div>
 
             {"highlights" in props && props.highlights && props.highlights.length > 0 && (
-              <div className="mt-8 border-t border-white/10 pt-6">
-                <h2 className="font-serif text-2xl text-[#f7f2e7]">What stands out</h2>
-                <ul className="mt-4 space-y-3">
+              <div className="mt-9 border-t border-[#ded8cb] pt-7">
+                <h2 className="font-serif text-3xl text-[#213b33]">What stands out</h2>
+                <ul className="mt-5 space-y-4">
                   {props.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-3 text-sm leading-6 text-zinc-400">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d8bd79]" />
+                    <li key={highlight} className="flex gap-3 text-[14px] leading-7 text-[#617066]">
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#bf684d]" />
                       {highlight}
                     </li>
                   ))}
@@ -109,22 +109,20 @@ export function EditorialDetail(props: EditorialDetailProps) {
           </article>
 
           <aside className="space-y-4">
-            <section className="rounded-2xl border border-white/10 bg-gradient-to-b from-[#171f2b] to-[#0d121b] p-5">
-              <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.17em] text-[#d8bd79] uppercase">
-                <MapPin className="h-4 w-4" />
+            <section className="wa-card rounded-[1.4rem] p-6">
+              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.17em] text-[#315b49] uppercase">
+                <MapPin className="h-4 w-4 text-[#bf684d]" />
                 {isFood ? "Local discovery" : "Before you visit"}
               </div>
-              <h2 className="mt-3 text-sm font-medium text-zinc-100">
+              <h2 className="mt-3 font-serif text-2xl text-[#213b33]">
                 {isFood ? "Find it locally" : "Check current information"}
               </h2>
-              <p className="mt-2 text-xs leading-6 text-zinc-400">
-                {visitNote}
-              </p>
+              <p className="mt-3 text-[13px] leading-7 text-[#617066]">{visitNote}</p>
             </section>
 
-            <section className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
-              <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.17em] text-[#d8bd79] uppercase">
-                <BookOpen className="h-4 w-4" />
+            <section className="wa-card rounded-[1.4rem] p-6">
+              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.17em] text-[#315b49] uppercase">
+                <BookOpen className="h-4 w-4 text-[#bf684d]" />
                 Sources
               </div>
               <SourceList sources={item.sources} />
