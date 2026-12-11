@@ -405,7 +405,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             ctx.lineWidth = 3.0;
             ctx.strokeText(labelText, x, y);
 
-            ctx.fillStyle = isHighlighted ? #bf684d : #fff9ee;
+            ctx.fillStyle = isHighlighted ? "#bf684d" : "#fff9ee";
             ctx.fillText(labelText, x, y);
           }
         }
@@ -449,7 +449,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             if (x < 14 || x > size.width - 14 || y < 38 || y > size.height - 38) continue;
 
             const isFamous = item.dest.fameTier === "Famous";
-            const accentColor = isFamous ? #d6a457 : #bf684d;
+            const accentColor = isFamous ? "#d6a457" : "#bf684d";
             const tagText = isFamous ? "FAMOUS" : "RISING";
 
             ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
