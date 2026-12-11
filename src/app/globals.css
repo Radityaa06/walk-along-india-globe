@@ -120,6 +120,10 @@ a {
 }
 
 .wa-page [class*="bg-white/"] {
+  background-color: rgba(255, 253, 248, 0.58) !important;
+}
+
+.wa-page .wa-card [class*="bg-white/"] {
   background-color: var(--wa-surface) !important;
 }
 
@@ -258,6 +262,11 @@ a {
   color: #747c71 !important;
 }
 
+.wa-globe-search input:focus {
+  border-color: var(--wa-terracotta) !important;
+  box-shadow: 0 0 0 3px rgba(191, 104, 77, 0.13), 0 18px 52px rgba(10, 27, 22, 0.22);
+}
+
 .wa-globe-dropdown button {
   color: var(--wa-ink) !important;
 }
@@ -269,6 +278,14 @@ a {
 
 .wa-globe-control {
   color: var(--wa-ink) !important;
+}
+
+.wa-globe-control svg {
+  color: var(--wa-terracotta);
+}
+
+.wa-globe-telemetry [class*="text-zinc-"] {
+  color: var(--wa-muted) !important;
 }
 
 .wa-globe-telemetry {
