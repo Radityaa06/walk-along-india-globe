@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${serifFont.variable} ${sansFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <body className="h-full overflow-hidden bg-[#020308] text-zinc-100">{children}</body>
+      <body className="min-h-screen bg-[#020308] text-zinc-100">{children}</body>
     </html>
   );
 }
