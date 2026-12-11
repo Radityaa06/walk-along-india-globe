@@ -164,7 +164,7 @@ export function WalkAlongHUD({
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search query"
-                  className="absolute right-4 text-zinc-400 hover:text-white"
+                  className="absolute right-4 text-zinc-400 hover:text-[#bf684d]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -334,20 +334,20 @@ export function WalkAlongHUD({
               <span className="text-[10px] font-medium tracking-[0.26em] uppercase text-zinc-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                 Scroll to approach India
               </span>
-              <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[#315b49]/45 bg-[#050810]/80">
+              <div className="wa-globe-control flex h-7 w-7 items-center justify-center rounded-full">
                 <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#bf684d]" />
               </div>
             </div>
           )}
 
           {showStatePrompt && (
-            <div className="rounded-full border border-[#315b49]/35 bg-[#050810]/88 px-4 py-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-100 shadow-lg">
+            <div className="wa-globe-control rounded-full px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase">
               <span ref={promptRegionRef}>Select any Indian State or Union Territory</span>
             </div>
           )}
         </div>
 
-        <span ref={mobileAltRef} className="font-mono text-[10px] text-zinc-300 sm:hidden">
+        <span ref={mobileAltRef} className="wa-globe-telemetry font-mono text-[10px] sm:hidden">
           17,800 KM
         </span>
       </footer>
