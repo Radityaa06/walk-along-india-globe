@@ -35,6 +35,28 @@ npm run lint
 npm run build
 ```
 
+## Cloudflare preview deployment
+
+The Terra Atlas redesign is connected to the separate Cloudflare Pages project
+[`walkabout-preview.pages.dev`](https://walkabout-preview.pages.dev). The project
+builds the `feat/walkabout-editorial-atlas-redesign` branch as a static Next.js
+export into `out/`. This preview project is isolated from the production
+domain and from other Cloudflare Pages projects.
+
+The repository keeps the same Next.js development workflow locally:
+
+```bash
+npm ci
+npm run dev
+```
+
+For Cloudflare Pages, `next.config.ts` uses `output: "export"`,
+`trailingSlash: true`, and unoptimized remote images. Cache Components and
+partial prefetching are disabled because Next.js static export does not support
+those two options. If WalkAbout later needs server-rendered or server-action
+features, move the deployment to Cloudflare Workers using the supported Next.js
+adapter rather than treating Pages as a full Next.js server.
+
 ## Product roadmap
 
 See [docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md](docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md) for the staged product plan, architecture, data-trust requirements, release gates, and verification checklist. See [docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md](docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md) for the source register and photo licences. See [docs/WALKABOUT_DESIGN_SYSTEM.md](docs/WALKABOUT_DESIGN_SYSTEM.md) for the Terra Atlas palette, typography, and UI rules.
