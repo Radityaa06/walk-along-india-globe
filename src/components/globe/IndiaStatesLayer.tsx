@@ -46,9 +46,9 @@ interface CompiledPlace {
   normal: THREE.Vector3;
 }
 
-const GOLD_BORDER = new THREE.Color("#e8c35a");
-const GOLD_HOVER = new THREE.Color("#ffe58f");
-const GOLD_SELECTED = new THREE.Color("#fff0b3");
+const GOLD_BORDER = new THREE.Color("#315b49");
+const GOLD_HOVER = new THREE.Color("#bf684d");
+const GOLD_SELECTED = new THREE.Color("#d6a457");
 const UP_VEC = new THREE.Vector3(0, 0, 1);
 
 const COMPACT_HIT_ARGS: [number, number] = [0.036, 18];
@@ -179,7 +179,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
 
       const dotMaterial = isCompact
         ? new THREE.MeshBasicMaterial({
-            color: new THREE.Color("#ffe58f"),
+            color: new THREE.Color("#bf684d"),
             transparent: true,
             opacity: 0,
             depthWrite: false,
@@ -399,13 +399,13 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             if (stateWidthPx < 16 && hovered !== name) continue;
 
             const isHighlighted = hovered === name || selected === name;
-            ctx.font = `${isHighlighted ? 600 : 500} ${fittedFontPx.toFixed(1)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+            ctx.font = `${isHighlighted ? 600 : 500} ${fittedFontPx.toFixed(1)}px "DM Sans", system-ui, sans-serif`;
             ctx.globalAlpha = mapLabelsOpacity * (isHighlighted ? 1.0 : 0.92);
-            ctx.strokeStyle = "rgba(2, 4, 10, 0.94)";
+            ctx.strokeStyle = "rgba(18, 43, 34, 0.94)";
             ctx.lineWidth = 3.0;
             ctx.strokeText(labelText, x, y);
 
-            ctx.fillStyle = isHighlighted ? "#ffe58f" : "#faf6ea";
+            ctx.fillStyle = isHighlighted ? #bf684d : #fff9ee;
             ctx.fillText(labelText, x, y);
           }
         }
@@ -449,12 +449,12 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             if (x < 14 || x > size.width - 14 || y < 38 || y > size.height - 38) continue;
 
             const isFamous = item.dest.fameTier === "Famous";
-            const accentColor = isFamous ? "#f5d061" : "#5eead4";
+            const accentColor = isFamous ? #d6a457 : #bf684d;
             const tagText = isFamous ? "FAMOUS" : "RISING";
 
-            ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
             const nameW = ctx.measureText(item.dest.name).width;
-            ctx.font = '600 7.5px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 7.5px "DM Sans", system-ui, sans-serif';
             const tagW = ctx.measureText(tagText).width;
 
             const boxW = Math.ceil(nameW + tagW + 30);
@@ -516,22 +516,22 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             ctx.stroke();
 
             // Destination label with collision-aware placement
-            ctx.fillStyle = "rgba(5, 8, 16, 0.9)";
+            ctx.fillStyle = "rgba(20, 43, 34, 0.92)";
             drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 10);
             ctx.fill();
             ctx.strokeStyle = isFamous
-              ? "rgba(245, 208, 97, 0.55)"
-              : "rgba(94, 234, 212, 0.55)";
+              ? "rgba(214, 164, 87, 0.65)"
+              : "rgba(191, 104, 77, 0.65)";
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
-            ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#faf6ea";
+            ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = #fff9ee;
             ctx.fillText(item.dest.name, boxX + 8, boxY + boxH * 0.5 + 0.5);
 
-            ctx.font = '600 7.5px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 7.5px "DM Sans", system-ui, sans-serif';
             ctx.fillStyle = accentColor;
             ctx.fillText(tagText, boxX + 14 + nameW, boxY + boxH * 0.5 + 0.5);
 
@@ -553,9 +553,9 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
               activeRegion.feature.properties.type === "Union Territory" ? "UT" : "STATE";
 
             ctx.globalAlpha = 1;
-            ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
             const mainWidth = ctx.measureText(mainText).width;
-            ctx.font = '500 9px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '500 9px "DM Sans", system-ui, sans-serif';
             const badgeWidth = ctx.measureText(badgeText).width;
 
             const pillW = 24 + mainWidth + 10 + badgeWidth + 14;
@@ -563,27 +563,27 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             const left = px - pillW * 0.5;
             const top = py - pillH * 0.5;
 
-            ctx.fillStyle = "rgba(6, 9, 18, 0.94)";
+            ctx.fillStyle = "rgba(20, 43, 34, 0.96)";
             drawRoundedRectPath(ctx, left, top, pillW, pillH, 13);
             ctx.fill();
 
-            ctx.strokeStyle = "rgba(229, 193, 88, 0.75)";
+            ctx.strokeStyle = "rgba(191, 104, 77, 0.75)";
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.beginPath();
             ctx.arc(left + 13, py, 3, 0, Math.PI * 2);
-            ctx.fillStyle = "#f5d061";
+            ctx.fillStyle = #d6a457;
             ctx.fill();
 
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
-            ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#faf6ea";
+            ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = #fff9ee;
             ctx.fillText(mainText, left + 22, py + 0.5);
 
-            ctx.font = '500 9px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#d4af37";
+            ctx.font = '500 9px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = #d6a457;
             ctx.fillText(badgeText, left + 22 + mainWidth + 10, py + 0.5);
           }
         }
@@ -675,11 +675,11 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       <group ref={destMarkerGroupRef} visible={false}>
         <mesh>
           <circleGeometry args={DEST_DOT_ARGS} />
-          <meshBasicMaterial color="#ffe58f" />
+          <meshBasicMaterial color=#bf684d />
         </mesh>
         <mesh ref={destRingMeshRef}>
           <ringGeometry args={DEST_RING_ARGS} />
-          <meshBasicMaterial color="#f5d061" transparent opacity={0.85} depthWrite={false} />
+          <meshBasicMaterial color=#d6a457 transparent opacity={0.85} depthWrite={false} />
         </mesh>
       </group>
     </group>
