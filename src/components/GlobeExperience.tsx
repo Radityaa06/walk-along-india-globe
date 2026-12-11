@@ -186,16 +186,18 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
 function SpaceLoader({ visible }: { visible: boolean }) {
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#020308] transition-opacity duration-700 ${
+      className={`pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#f3efe6] transition-opacity duration-700 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="h-12 w-12 animate-pulse rounded-full border border-[#e5c158]/35 bg-[radial-gradient(circle_at_35%_35%,rgba(90,165,255,0.45),rgba(5,10,24,0.95))] shadow-[0_0_40px_rgba(76,168,255,0.25)]" />
-      <p className="mt-5 font-serif text-sm tracking-[0.32em] uppercase text-[#e5c158]/90">
-        WALKABOUT
+      <div className="relative h-14 w-14 animate-pulse rounded-full border border-[#315b49]/25 bg-[radial-gradient(circle_at_35%_35%,rgba(191,104,77,0.38),rgba(49,91,73,0.16))] shadow-[0_0_42px_rgba(49,91,73,0.12)]">
+        <span className="absolute inset-2 rounded-full border border-[#315b49]/20" />
+      </div>
+      <p className="mt-6 font-serif text-2xl tracking-[0.08em] text-[#213b33]">
+        WalkAbout
       </p>
-      <p className="mt-1.5 text-[10px] tracking-[0.22em] uppercase text-zinc-500">
-        Explore India. Your Way.
+      <p className="mt-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-[#bf684d]">
+        A little closer to somewhere
       </p>
     </div>
   );
