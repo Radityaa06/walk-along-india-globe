@@ -23,7 +23,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
       {/* Deep Space Ambient Glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(52,124,225,0.24)_0%,rgba(12,24,52,0.16)_36%,rgba(2,3,8,1)_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(49,91,73,0.13)_0%,rgba(223,231,220,0.28)_38%,rgba(243,239,230,0.94)_76%)]"
       />
 
       {/* Top Navigation */}
@@ -55,7 +55,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
             alt="Satellite view of India from space"
             className="h-full w-full scale-110 object-cover opacity-90"
           />
-          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,transparent_40%,rgba(2,4,10,0.8)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_30%,transparent_40%,rgba(20,43,34,0.42)_100%)]" />
         </div>
 
         <div className="wa-fallback-pill mt-7 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold tracking-[0.18em] uppercase">
@@ -84,7 +84,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
                   : "border-white/12 bg-white/[0.04] text-zinc-200 hover:border-[#315b49]/50 hover:text-[#bf684d]"
               }`}
             >
-              <MapPin className="h-3 w-3 text-[#d4af37]" />
+              <MapPin className="h-3 w-3 text-[#bf684d]" />
               {region.name}
             </button>
           ))}
