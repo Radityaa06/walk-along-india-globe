@@ -6,8 +6,6 @@ import { DESTINATIONS, REGION_METADATA } from "@/data/destinations";
 import { DiscoveryHeader } from "@/components/discovery/DiscoveryHeader";
 import { slugify } from "@/lib/slugs";
 
-export const dynamicParams = false;
-
 type PlacePageProps = {
   params: Promise<{ placeSlug: string }>;
 };
