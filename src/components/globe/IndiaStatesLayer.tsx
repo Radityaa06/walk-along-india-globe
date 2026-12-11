@@ -154,7 +154,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       const displayLabel = SHORT_MAP_LABELS[feature.properties.name] ?? feature.properties.name;
 
       const fillMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#f5d778"),
+        color: new THREE.Color("#dfe7dc"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -162,7 +162,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       });
 
       const borderMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#f0cb63"),
+        color: new THREE.Color("#315b49"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -170,7 +170,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       });
 
       const borderHaloMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#050810"),
+        color: new THREE.Color("#18372e"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
