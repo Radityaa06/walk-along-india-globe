@@ -528,7 +528,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
             ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
-            ctx.fillStyle = #fff9ee;
+            ctx.fillStyle = "#fff9ee";
             ctx.fillText(item.dest.name, boxX + 8, boxY + boxH * 0.5 + 0.5);
 
             ctx.font = '600 7.5px "DM Sans", system-ui, sans-serif';
