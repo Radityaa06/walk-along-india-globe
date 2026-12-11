@@ -21,9 +21,9 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WALK ALONG — Explore India from Space",
+  title: "WalkAbout — Explore India. Your Way.",
   description:
-    "A cinematic 3D satellite globe experience centered on India. Descend from space to explore all 28 Indian states and 8 Union Territories.",
+    "Discover India from an interactive 3D globe. Explore all 28 states and 8 Union Territories, then find places and local experiences with WalkAbout.",
 };
 
 export const viewport: Viewport = {
