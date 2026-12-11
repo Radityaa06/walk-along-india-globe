@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Compass, MapPin, Search } from "lucide-react";
 import { REGION_METADATA } from "@/data/destinations";
 import { DestinationSearchDrawer } from "@/components/ui/DestinationSearchDrawer";
 import type { Destination } from "@/types/india";
+import { slugify } from "@/lib/slugs";
 
 type WebGLFallbackProps = { reason?: "unsupported" | "context-lost" | "render-error" };
 
 export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {}) {
+  const router = useRouter();
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
-  const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
+  const [selectedDestination] = useState<Destination | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const regions = Object.values(REGION_METADATA).sort((a, b) => a.name.localeCompare(b.name));
@@ -74,11 +77,7 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
             <button
               key={region.name}
               type="button"
-              onClick={() => {
-                setSelectedRegion(region.name);
-                setSelectedDestination(null);
-                setIsSearchOpen(true);
-              }}
+              onClick={() => router.push(`/india/${slugify(region.name)}`)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
                 selectedRegion === region.name
                   ? "border-[#f5d061] bg-[#e5c158]/20 text-[#ffe38e]"
@@ -98,12 +97,14 @@ export function WebGLFallback({ reason = "unsupported" }: WebGLFallbackProps = {
         selectedDestination={selectedDestination}
         onClose={() => setIsSearchOpen(false)}
         onSelectRegionByName={(name) => {
-          setSelectedRegion(name);
-          setSelectedDestination(null);
+          if (name) {
+            router.push(`/india/${slugify(name)}`);
+          } else {
+            setSelectedRegion(null);
+          }
         }}
         onSelectDestination={(dest) => {
-          setSelectedRegion(dest.regionName);
-          setSelectedDestination(dest);
+          router.push(`/places/${dest.id}`);
         }}
       />
     </div>
