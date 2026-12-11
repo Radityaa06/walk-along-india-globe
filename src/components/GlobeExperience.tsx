@@ -19,7 +19,6 @@ import { DestinationSearchDrawer } from "@/components/ui/DestinationSearchDrawer
 import { WebGLFallback } from "@/components/WebGLFallback";
 import { INDIA_CENTER } from "@/lib/geo";
 import { slugify } from "@/lib/slugs";
-import { REGION_METADATA } from "@/data/destinations";
 import type { Destination, IndiaGeoFeature } from "@/types/india";
 
 interface ErrorBoundaryState {
