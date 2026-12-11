@@ -47,19 +47,37 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
+let webglSupportCache: boolean | null = null;
+
 function detectWebGLSupport(): boolean {
-  if (typeof window === "undefined") return true;
+  if (typeof window === "undefined") return false;
+  if (webglSupportCache !== null) return webglSupportCache;
+
+  let probeContext: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+
   try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") ||
-          canvas.getContext("webgl") ||
-          canvas.getContext("experimental-webgl"))
-    );
+    if (!window.WebGLRenderingContext) {
+      webglSupportCache = false;
+      return webglSupportCache;
+    }
+
+    const probeCanvas = document.createElement("canvas");
+    probeContext = (
+      probeCanvas.getContext("webgl2") ??
+      probeCanvas.getContext("webgl") ??
+      probeCanvas.getContext("experimental-webgl")
+    ) as WebGLRenderingContext | WebGL2RenderingContext | null;
+
+    webglSupportCache = Boolean(probeContext);
   } catch {
-    return false;
+    webglSupportCache = false;
+  } finally {
+    // The support probe is not used for rendering. Release its GPU context
+    // immediately so it cannot compete with React Three Fiber's real canvas.
+    probeContext?.getExtension("WEBGL_lose_context")?.loseContext();
   }
+
+  return webglSupportCache;
 }
 
 const CAMERA_CONFIG = {
