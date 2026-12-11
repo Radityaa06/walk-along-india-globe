@@ -179,6 +179,32 @@ Use consistent structured sections: overview, photos with attribution, location,
 - Expand image and attraction coverage only when the exact subject and reuse licence are verified.
 - Connect the content records to a versioned editorial workflow in Phase 3.
 
+## Phase 2.2 — Terra Atlas visual redesign
+
+**Status:** Implemented on `feat/walkabout-editorial-atlas-redesign`.
+
+### Visual direction
+
+- Replaced the black-and-gold discovery palette with a warm editorial atlas system: paper backgrounds, deep botanical greens, terracotta accents, ochre highlights, and warm neutral borders.
+- Updated display and interface typography to DM Serif Display and DM Sans; JetBrains Mono remains for geographic telemetry.
+- Reworked shared discovery navigation, state and city heroes, destination cards, editorial detail layouts, source/photo credits, and responsive surfaces.
+- Restyled the globe's wordmark, search input, result dropdown, phase telemetry, reset controls, destination drawer, map boundaries, and destination markers.
+- Matched the WebGL compatibility screen and initial loading overlay to the new system.
+- Updated viewport/browser theme colour and added focus-visible, selection, and reduced-motion styling.
+- Added `docs/WALKABOUT_DESIGN_SYSTEM.md` as the source of truth for palette, typography, component, and responsive rules.
+
+### Preservation
+
+- The 3D Earth, satellite textures, camera rig, scroll-driven navigation, GeoJSON state geometry, search behaviour, state/city/food/experience routes, and destination catalogue remain in place.
+- The visual refresh does not add a live booking, map routing, pricing, ratings, or provider-data integration.
+- All work remains on a feature branch; `main` is not modified.
+
+### Release gate
+
+- Lint and production build must pass.
+- Review the globe home screen, search dropdown, destination drawer, fallback mode, state guide, city guide, food guide, and destination detail at desktop and mobile widths.
+- Confirm photo attribution, keyboard focus, responsive overflow, and text contrast after visual QA.
+
 ## Phase 3 — Establish trustworthy content and data infrastructure
 
 **Goal:** Replace static-only destination content with a maintainable source of truth.
