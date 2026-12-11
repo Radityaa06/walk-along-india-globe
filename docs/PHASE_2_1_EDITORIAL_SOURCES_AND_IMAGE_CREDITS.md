@@ -39,7 +39,7 @@ All photographs below are from Wikimedia Commons. They are displayed with creato
 | Brihadeeswarar Temple, Thanjavur | Mcasankar | https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_view_1.JPG | CC BY-SA 3.0 |
 | Saraswathi Mahal Library, Thanjavur | Rainer Halama | https://commons.wikimedia.org/wiki/File:Thanjavur_Maratha_Palace-Saraswathi_Mahal_Library-WUS02709.jpg | CC BY-SA 4.0 |
 | Meenakshi Amman Temple, Madurai | DCSJ | https://commons.wikimedia.org/wiki/File:Meenakshi_Amman_Temple,_Madurai.jpg | CC BY-SA 4.0 |
-| Thirumalai Nayak Palace, Madurai | Senthiltsk | https://commons.wikimedia.org/wiki/File:Thirumalai_Nayakar_Mahal,Madurai.jpg | CC BY-SA 4.0 |
+| Thirumalai Nayak Palace, Madurai | Vinay Datta | https://commons.wikimedia.org/wiki/File:Thirumalai_Nayakkar_Mahal.jpg | CC BY-SA 4.0 |
 | Madurai Jigarthanda | Srini297 | https://commons.wikimedia.org/wiki/File:Madurai_Jigarthanda.jpg | CC BY-SA 4.0 |
 | Nellaiappar Temple tower, Tirunelveli | Theni.M.Subramani | https://commons.wikimedia.org/wiki/File:Nellaiappar_temple_tower.jpg | CC BY-SA 3.0 |
 | Tirunelveli Halwa | Sriramlaxman | https://commons.wikimedia.org/wiki/File:Tirunelveli_halwa.jpg | CC BY-SA 4.0 |
