@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import React, {
   Component,
   Suspense,
@@ -17,6 +18,7 @@ import { WalkAlongHUD, type TelemetryDomTargets } from "@/components/ui/WalkAlon
 import { DestinationSearchDrawer } from "@/components/ui/DestinationSearchDrawer";
 import { WebGLFallback } from "@/components/WebGLFallback";
 import { INDIA_CENTER } from "@/lib/geo";
+import { slugify } from "@/lib/slugs";
 import { REGION_METADATA } from "@/data/destinations";
 import type { Destination, IndiaGeoFeature } from "@/types/india";
 
@@ -93,7 +95,6 @@ interface GlobeCanvasProps {
   overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   onHoverChange: (name: string | null) => void;
   onSelectRegion: (feature: IndiaGeoFeature) => void;
-  onRegionsLoaded: (features: IndiaGeoFeature[]) => void;
   onTelemetryFrame: (telemetry: CameraTelemetry) => void;
   onUserInteracted: () => void;
   onReady: () => void;
@@ -112,7 +113,6 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
   overlayCanvasRef,
   onHoverChange,
   onSelectRegion,
-  onRegionsLoaded,
   onTelemetryFrame,
   onUserInteracted,
   onReady,
@@ -150,7 +150,6 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
             overlayCanvasRef={overlayCanvasRef}
             onHoverChange={onHoverChange}
             onSelectRegion={onSelectRegion}
-            onRegionsLoaded={onRegionsLoaded}
             onReady={onReady}
           />
           <CameraRig
@@ -197,6 +196,8 @@ function computePhaseIndex(progress: number): number {
 }
 
 export function GlobeExperience() {
+  const router = useRouter();
+
   const webglReady = useSyncExternalStore(
     emptySubscribe,
     getClientWebGLSnapshot,
@@ -253,7 +254,6 @@ export function GlobeExperience() {
   const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [regionsByName, setRegionsByName] = useState<Record<string, IndiaGeoFeature>>({});
 
   const handleHoverChange = useCallback((name: string | null) => {
     telemetryDomRef.current?.setPromptText(
@@ -304,14 +304,6 @@ export function GlobeExperience() {
     }
   }, []);
 
-  const handleRegionsLoaded = useCallback((features: IndiaGeoFeature[]) => {
-    const map: Record<string, IndiaGeoFeature> = {};
-    for (const f of features) {
-      map[f.properties.name] = f;
-    }
-    setRegionsByName(map);
-  }, []);
-
   const setFocus = useCallback((lat: number, lon: number, zoomMin?: number) => {
     focusSeqCounterRef.current += 1;
     focusTargetRef.current = {
@@ -324,51 +316,33 @@ export function GlobeExperience() {
 
   const handleSelectRegion = useCallback(
     (feature: IndiaGeoFeature) => {
-      const name = feature.properties.name;
-      const [lon, lat] = feature.properties.centroid;
-      selectedRegionRef.current = name;
-      selectedDestinationRef.current = null;
-      setSelectedRegion(name);
-      setSelectedDestination(null);
-      setIsSearchOpen(true);
       setHasInteracted(true);
-      setFocus(lat, lon, 0.85);
+      router.push(`/india/${slugify(feature.properties.name)}`);
     },
-    [setFocus]
+    [router]
   );
 
   const handleSelectRegionByName = useCallback(
     (regionName: string | null) => {
-      selectedDestinationRef.current = null;
-      setSelectedDestination(null);
       setHasInteracted(true);
 
       if (!regionName) {
         selectedRegionRef.current = null;
+        selectedDestinationRef.current = null;
         setSelectedRegion(null);
+        setSelectedDestination(null);
         setFocus(INDIA_CENTER.lat, INDIA_CENTER.lon, 0.65);
         return;
       }
 
-      selectedRegionRef.current = regionName;
-      setSelectedRegion(regionName);
-      const feat = regionsByName[regionName];
-      const meta = REGION_METADATA[regionName];
-      if (feat) {
-        const [lon, lat] = feat.properties.centroid;
-        setFocus(lat, lon, 0.85);
-      } else if (meta) {
-        const [lon, lat] = meta.centroid;
-        setFocus(lat, lon, 0.85);
-      }
+      router.push(`/india/${slugify(regionName)}`);
     },
-    [regionsByName, setFocus]
+    [router, setFocus]
   );
 
   const handlePickRegionFromSearch = useCallback(
     (regionName: string) => {
       handleSelectRegionByName(regionName);
-      setIsSearchOpen(true);
     },
     [handleSelectRegionByName]
   );
@@ -452,7 +426,6 @@ export function GlobeExperience() {
             overlayCanvasRef={overlayCanvasRef}
             onHoverChange={handleHoverChange}
             onSelectRegion={handleSelectRegion}
-            onRegionsLoaded={handleRegionsLoaded}
             onTelemetryFrame={handleTelemetryFrame}
             onUserInteracted={handleUserInteracted}
             onReady={handleSceneReady}
