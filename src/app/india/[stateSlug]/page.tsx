@@ -77,7 +77,7 @@ export default async function StateDiscoveryPage({ params }: StatePageProps) {
               </p>
               <Link
                 href="#discover"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#e2c783] px-5 py-3 text-xs font-semibold text-[#17140d] transition hover:bg-[#f0dca9]"
+                className="wa-primary-button mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold"
               >
                 Explore {region.name} <ArrowRight className="h-4 w-4" />
               </Link>
