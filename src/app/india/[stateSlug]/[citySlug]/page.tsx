@@ -174,7 +174,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
             <div>
               <h2 className="text-sm font-medium text-zinc-100">About this starter guide</h2>
               <p className="mt-1 text-xs leading-6 text-zinc-400">
-                This first city guide is built from WalkAbout's initial product brief. Detailed
+                This first city guide is built from WalkAbout&apos;s initial product brief. Detailed
                 visitor information, exact local business listings, entry fees, opening times,
                 routes, and live availability have not yet been connected or verified.
               </p>
