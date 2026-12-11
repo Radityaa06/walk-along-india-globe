@@ -5,7 +5,7 @@
 export function slugify(value: string): string {
   return value
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u2019\x27\x60]/g, "")
     .replace(/&/g, " and ")
     .replace(/[’'\`]/g, "")
     .toLowerCase()
