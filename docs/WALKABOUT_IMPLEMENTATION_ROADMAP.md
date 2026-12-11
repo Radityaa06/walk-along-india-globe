@@ -109,6 +109,38 @@ Use consistent structured sections: overview, photos with attribution, location,
 - Empty, missing, and unverified data states are designed intentionally.
 - No city displays another city's attractions, food, photos, or providers.
 
+## Phase 2 — Initial discovery routes delivered
+
+**Status:** First route implementation committed on `feat/walkabout-phase-2-discovery-routes`.
+
+### Delivered in this slice
+
+- State discovery pages generated for all 28 states and 8 Union Territories using the existing `REGION_METADATA` catalogue.
+- A shared slug utility used by route generation and globe navigation.
+- State pages show the region introduction, capital, suggested season, curated destination cards, and city guide counts.
+- A searchable/filterable state explorer separates city guides from featured destinations.
+- Four initial Tamil Nadu city guides: Thanjavur, Madurai, Tirunelveli, and Ooty.
+- Curated destination detail pages for the existing destination catalogue, using the current record's coordinates and metadata.
+- Globe state selection now navigates to the matching state guide; the WebGL compatibility view uses the same routes.
+- City and destination pages include clear content-status notes so prototype content is not mistaken for live opening hours, prices, reviews, routing, or availability.
+
+### Remaining within Phase 2
+
+- Expand city guide coverage state by state after the initial Tamil Nadu pilot.
+- Add richer, sourced city profiles and verified landmark detail to each guide.
+- Add dedicated search-results pages and route-aware global search.
+- Add test coverage for direct deep links, browser back/forward, missing slugs, and fallback navigation.
+- Review the state and city content with a source and verification record before public launch.
+
+### Acceptance criteria for the delivered slice
+
+- All 36 state/UT slugs resolve to a state discovery page.
+- The four initial Tamil Nadu city slugs resolve only under Tamil Nadu.
+- Every curated destination ID resolves to a detail page.
+- State selection from the globe, search drawer, or WebGL fallback enters the same state route.
+- Unknown state, city, and destination slugs return a not-found response.
+- City pages distinguish city content from destinations listed for the wider state.
+
 ## Phase 3 — Establish trustworthy content and data infrastructure
 
 **Goal:** Replace static-only destination content with a maintainable source of truth.
