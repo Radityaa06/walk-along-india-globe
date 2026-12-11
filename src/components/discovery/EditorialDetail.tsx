@@ -32,6 +32,7 @@ export function EditorialDetail(props: EditorialDetailProps) {
   const isFood = kind === "food";
   const citySlug = item.citySlug;
   const cityHref = `/india/tamil-nadu/${citySlug}`;
+  const visitNote = "tryNote" in item ? item.tryNote : item.planningNote;
 
   return (
     <main className="min-h-screen bg-[#070a11] text-zinc-100">
@@ -117,7 +118,7 @@ export function EditorialDetail(props: EditorialDetailProps) {
                 {isFood ? "Find it locally" : "Check current information"}
               </h2>
               <p className="mt-2 text-xs leading-6 text-zinc-400">
-                {isFood ? item.tryNote : item.planningNote}
+                {visitNote}
               </p>
             </section>
 
