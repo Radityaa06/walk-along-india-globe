@@ -573,17 +573,17 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
 
             ctx.beginPath();
             ctx.arc(left + 13, py, 3, 0, Math.PI * 2);
-            ctx.fillStyle = #d6a457;
+            ctx.fillStyle = "#d6a457";
             ctx.fill();
 
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
             ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
-            ctx.fillStyle = #fff9ee;
+            ctx.fillStyle = "#fff9ee";
             ctx.fillText(mainText, left + 22, py + 0.5);
 
             ctx.font = '500 9px "DM Sans", system-ui, sans-serif';
-            ctx.fillStyle = #d6a457;
+            ctx.fillStyle = "#d6a457";
             ctx.fillText(badgeText, left + 22 + mainWidth + 10, py + 0.5);
           }
         }
