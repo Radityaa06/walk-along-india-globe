@@ -1,27 +1,57 @@
-# WALK ALONG — 3D India Globe Experience
+# WalkAbout — Explore India. Your Way.
 
-A cinematic, interactive 3D satellite globe homepage for **WALK ALONG**, centered on India and built with Next.js, TypeScript, Three.js, React Three Fiber, and Drei.
+WalkAbout is an India-first travel discovery experience. Its signature entry point is an interactive 3D Earth that lets visitors explore India's 28 states and 8 Union Territories before moving into destination discovery.
 
-## Features
+## Current implementation
 
-- **Realistic 3D Satellite Earth**: Global Blue Marble terrain, bathymetry, elevation bump relief, ocean specular reflections, subtle drifting clouds, night city lights, and a custom Fresnel atmospheric glow.
-- **4K India Regional Detail**: Smoothly blends 4096×4096 NASA `BlueMarble_ShadedRelief_Bathymetry` imagery over the Indian subcontinent (`4°N–39°N, 65°E–100°E`) as the camera descends.
-- **Single-Spin Opening & Scroll-Driven Camera**: Spins once from space to center on India (`21.7°N, 79.0°E`), locks onto India, and lets mouse wheel / touch / keyboard scrolling smoothly fly from orbital space down to regional state views while preserving Earth's curvature.
-- **Interactive 28 States & 8 Union Territories**: Curved 3D spherical ribbon boundaries and fill meshes from GeoJSON (`public/data/india-regions.json`) with hover highlights, boundary-scaled state names at overview zoom, and **Famous** + **Becoming Famous** place markers at close state zoom.
-- **Destination Search**: Centered initial search bar (hidden on zoom-in) plus a slide-over Destination Search drawer with category and fame filters across all 36 Indian states and Union Territories.
-- **WebGL Fallback**: Automatic compatibility satellite mode if WebGL is unavailable.
+The current repository is the **globe and discovery foundation**, not yet the complete travel marketplace.
 
-## Tech Stack
+- **3D satellite Earth:** day/night imagery, cloud layer, global relief, regional India detail, and atmospheric shading.
+- **India exploration:** one-time orbital introduction, scroll-driven camera movement, and India-centered focus.
+- **36 region layer:** GeoJSON-backed state and Union Territory fills, outlines, hover states, and selection.
+- **Destination search:** region and destination search, category filtering, and Famous / Becoming Famous discovery filters.
+- **Destination focus:** selecting a state or curated destination moves the camera to its geographic coordinates.
+- **Compatibility mode:** a searchable state and destination experience remains available when 3D WebGL cannot be used or is interrupted.
 
-- Next.js 16 (App Router) & React 19
-- TypeScript & Tailwind CSS
-- Three.js, `@react-three/fiber`, `@react-three/drei`, `earcut`, `lucide-react`
+The current destination catalogue is a curated static TypeScript dataset. City-specific routes, a persistent database, live business data, accounts, provider marketplaces, bookings, and payments are planned work; they should not be mistaken for working features in this prototype.
 
-## Getting Started
+## Local development
+
+Requirements: Node.js 20.9 or later and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
+
+Useful checks:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Product roadmap
+
+See [docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md](docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md) for the staged product plan, architecture, data-trust requirements, release gates, and verification checklist.
+
+## Current product decisions
+
+- **Brand:** WalkAbout
+- **Tagline:** Explore India. Your Way.
+- **Coverage:** India first — all 28 states and 8 Union Territories.
+- **Initial objective:** destination discovery first, then trip planning; marketplace and booking capabilities follow only after reliable discovery content exists.
+
+## Technology
+
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS
+- Three.js, React Three Fiber, and Drei
+- GeoJSON-based Indian regional geometry
+
+## Data integrity
+
+Do not present sample or curated prototype data as verified live information. Real-world opening hours, prices, provider details, ratings, availability, and routes must have a source and freshness/verification information before being presented as current facts.
