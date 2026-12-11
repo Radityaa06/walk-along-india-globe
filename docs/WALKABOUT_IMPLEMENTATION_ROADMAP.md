@@ -109,6 +109,102 @@ Use consistent structured sections: overview, photos with attribution, location,
 - Empty, missing, and unverified data states are designed intentionally.
 - No city displays another city's attractions, food, photos, or providers.
 
+## Phase 2 — Initial discovery routes delivered
+
+**Status:** First route implementation committed on `feat/walkabout-phase-2-discovery-routes`.
+
+### Delivered in this slice
+
+- State discovery pages generated for all 28 states and 8 Union Territories using the existing `REGION_METADATA` catalogue.
+- A shared slug utility used by route generation and globe navigation.
+- State pages show the region introduction, capital, suggested season, curated destination cards, and city guide counts.
+- A searchable/filterable state explorer separates city guides from featured destinations.
+- Four initial Tamil Nadu city guides: Thanjavur, Madurai, Tirunelveli, and Ooty.
+- Curated destination detail pages for the existing destination catalogue, using the current record's coordinates and metadata.
+- Globe state selection now navigates to the matching state guide; the WebGL compatibility view uses the same routes.
+- City and destination pages include clear content-status notes so prototype content is not mistaken for live opening hours, prices, reviews, routing, or availability.
+
+### Remaining within Phase 2
+
+- Expand city guide coverage state by state after the initial Tamil Nadu pilot.
+- Add richer, sourced city profiles and verified landmark detail to each guide.
+- Add dedicated search-results pages and route-aware global search.
+- Add test coverage for direct deep links, browser back/forward, missing slugs, and fallback navigation.
+- Review the state and city content with a source and verification record before public launch.
+
+### Acceptance criteria for the delivered slice
+
+- All 36 state/UT slugs resolve to a state discovery page.
+- The four initial Tamil Nadu city slugs resolve only under Tamil Nadu.
+- Every curated destination ID resolves to a detail page.
+- State selection from the globe, search drawer, or WebGL fallback enters the same state route.
+- Unknown state, city, and destination slugs return a not-found response.
+- City pages distinguish city content from destinations listed for the wider state.
+
+## Phase 2.1 — Photo-led Tamil Nadu city guides delivered
+
+**Status:** Implemented on `feat/walkabout-phase-2-1-photo-led-tamilnadu-guides`.
+
+### Delivered
+
+- Redesigned the four Tamil Nadu city pages as editorial discovery pages with a photo-led hero, distinct city positioning, state context, attraction cards, and local food cards.
+- Added eleven source-linked attraction and excursion detail pages:
+  - Thanjavur: Brihadeeswarar Temple, Thanjavur Maratha Palace, Saraswathi Mahal Library.
+  - Madurai: Meenakshi Amman Temple, Thirumalai Nayak Palace.
+  - Tirunelveli: Nellaiappar Temple, Agastiyar Falls / Papanasam, Manimuthar Waterfalls.
+  - Ooty: Doddabetta Peak, Government Botanical Garden, Nilgiri Mountain Railway.
+- Added five food detail pages:
+  - Thanjavur: Thavala Adai.
+  - Madurai: Jigarthanda and Kari Dosai.
+  - Tirunelveli: Tirunelveli Halwa.
+  - Ooty: Ooty Varkey.
+- Added ten Wikimedia Commons photographs with visible creator, source-file, and Creative Commons licence attribution.
+- Added image host allow-list entries for the two Wikimedia image hosts used by the selected thumbnails.
+- Added a source register at `docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md`.
+
+### Editorial safeguards
+
+- Official district / specialist sources are linked from the relevant place pages.
+- Papanasam / Agastiyar Falls and Manimuthar Falls are explicitly described as regional day trips, not city-centre attractions. The Tirunelveli District page is the source for the approximate distances.
+- The state-wide destination catalogue remains separately labelled; it is not presented as though every listed place is inside the selected city.
+- No unverified restaurant, hotel, shop, opening hour, ticket price, rating, review, route ETA, or availability is fabricated.
+- Where a suitable licensed photograph was not established, the interface displays a designed editorial fallback instead of an unrelated stock image.
+- Ooty Varkey's GI status is linked to the Intellectual Property India application record; that status does not imply that every seller is an authorised producer.
+
+### Remaining before broader city expansion
+
+- Check every image URL and responsive crop in real desktop/mobile browsers.
+- Confirm photo credits remain readable at all breakpoints.
+- Review editorial copy and source links with local subject-matter review before public launch.
+- Expand image and attraction coverage only when the exact subject and reuse licence are verified.
+- Connect the content records to a versioned editorial workflow in Phase 3.
+
+## Phase 2.2 — Terra Atlas visual redesign
+
+**Status:** Implemented on `feat/walkabout-editorial-atlas-redesign`.
+
+### Visual direction
+
+- Replaced the black-and-gold discovery palette with a warm editorial atlas system: paper backgrounds, deep botanical greens, terracotta accents, ochre highlights, and warm neutral borders.
+- Updated display and interface typography to DM Serif Display and DM Sans; JetBrains Mono remains for geographic telemetry.
+- Reworked shared discovery navigation, state and city heroes, destination cards, editorial detail layouts, source/photo credits, and responsive surfaces.
+- Restyled the globe's wordmark, search input, result dropdown, phase telemetry, reset controls, destination drawer, map boundaries, and destination markers.
+- Matched the WebGL compatibility screen and initial loading overlay to the new system.
+- Updated viewport/browser theme colour and added focus-visible, selection, and reduced-motion styling.
+- Added `docs/WALKABOUT_DESIGN_SYSTEM.md` as the source of truth for palette, typography, component, and responsive rules.
+
+### Preservation
+
+- The 3D Earth, satellite textures, camera rig, scroll-driven navigation, GeoJSON state geometry, search behaviour, state/city/food/experience routes, and destination catalogue remain in place.
+- The visual refresh does not add a live booking, map routing, pricing, ratings, or provider-data integration.
+- All work remains on a feature branch; `main` is not modified.
+
+### Release gate
+
+- Lint and production build must pass.
+- Review the globe home screen, search dropdown, destination drawer, fallback mode, state guide, city guide, food guide, and destination detail at desktop and mobile widths.
+- Confirm photo attribution, keyboard focus, responsive overflow, and text contrast after visual QA.
+
 ## Phase 3 — Establish trustworthy content and data infrastructure
 
 **Goal:** Replace static-only destination content with a maintainable source of truth.

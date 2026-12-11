@@ -46,9 +46,9 @@ interface CompiledPlace {
   normal: THREE.Vector3;
 }
 
-const GOLD_BORDER = new THREE.Color("#e8c35a");
-const GOLD_HOVER = new THREE.Color("#ffe58f");
-const GOLD_SELECTED = new THREE.Color("#fff0b3");
+const GOLD_BORDER = new THREE.Color("#315b49");
+const GOLD_HOVER = new THREE.Color("#bf684d");
+const GOLD_SELECTED = new THREE.Color("#d6a457");
 const UP_VEC = new THREE.Vector3(0, 0, 1);
 
 const COMPACT_HIT_ARGS: [number, number] = [0.036, 18];
@@ -154,7 +154,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       const displayLabel = SHORT_MAP_LABELS[feature.properties.name] ?? feature.properties.name;
 
       const fillMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#f5d778"),
+        color: new THREE.Color("#dfe7dc"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -162,7 +162,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       });
 
       const borderMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#f0cb63"),
+        color: new THREE.Color("#315b49"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -170,7 +170,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       });
 
       const borderHaloMaterial = new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#050810"),
+        color: new THREE.Color("#18372e"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -179,7 +179,7 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
 
       const dotMaterial = isCompact
         ? new THREE.MeshBasicMaterial({
-            color: new THREE.Color("#ffe58f"),
+            color: new THREE.Color("#bf684d"),
             transparent: true,
             opacity: 0,
             depthWrite: false,
@@ -399,61 +399,114 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             if (stateWidthPx < 16 && hovered !== name) continue;
 
             const isHighlighted = hovered === name || selected === name;
-            ctx.font = `${isHighlighted ? 600 : 500} ${fittedFontPx.toFixed(1)}px "Plus Jakarta Sans", system-ui, sans-serif`;
+            ctx.font = `${isHighlighted ? 600 : 500} ${fittedFontPx.toFixed(1)}px "DM Sans", system-ui, sans-serif`;
             ctx.globalAlpha = mapLabelsOpacity * (isHighlighted ? 1.0 : 0.92);
-            ctx.strokeStyle = "rgba(2, 4, 10, 0.94)";
+            ctx.strokeStyle = "rgba(18, 43, 34, 0.94)";
             ctx.lineWidth = 3.0;
             ctx.strokeText(labelText, x, y);
 
-            ctx.fillStyle = isHighlighted ? "#ffe58f" : "#faf6ea";
+            ctx.fillStyle = isHighlighted ? "#bf684d" : "#fff9ee";
             ctx.fillText(labelText, x, y);
           }
         }
 
-        // Show Famous & Becoming Famous places when user zooms into a state / deep zoom (p >= 0.76)
+        // Show a carefully decluttered set of destination labels at deep zoom.
+        // In the India-wide view, keep at most one label per region so the map stays readable.
         const placesOpacity = THREE.MathUtils.smoothstep(p, 0.76, 0.87);
         if (placesOpacity > 0.02) {
-          const placedBoxes: Array<{ x: number; y: number }> = [];
+          type LabelBounds = { left: number; right: number; top: number; bottom: number };
+          const placedBoxes: LabelBounds[] = [];
+          const placedPins: Array<{ x: number; y: number }> = [];
+          const seenRegions = new Set<string>();
           const prioritizeSelected = Boolean(selected);
+          const maxVisibleLabels = prioritizeSelected ? 8 : 18;
+          let visibleLabels = 0;
 
-          // Order: selected state places first, then Famous, then Becoming Famous
-          const orderedPlaces = prioritizeSelected
-            ? [...compiledPlaces].sort((a, b) => {
-                const aSel = a.dest.regionName === selected ? 0 : 1;
-                const bSel = b.dest.regionName === selected ? 0 : 1;
-                return aSel - bSel;
-              })
-            : compiledPlaces;
+          const orderedPlaces = [...compiledPlaces].sort((a, b) => {
+            const aSelected = a.dest.regionName === selected ? 0 : 1;
+            const bSelected = b.dest.regionName === selected ? 0 : 1;
+            if (aSelected !== bSelected) return aSelected - bSelected;
+
+            const aFamous = a.dest.fameTier === "Famous" ? 0 : 1;
+            const bFamous = b.dest.fameTier === "Famous" ? 0 : 1;
+            if (aFamous !== bFamous) return aFamous - bFamous;
+
+            return a.dest.regionName.localeCompare(b.dest.regionName);
+          });
 
           for (const item of orderedPlaces) {
             const isSelectedStatePlace = selected === item.dest.regionName;
-            // When zoomed into a selected state, keep focus on that state's Famous & Becoming Famous places
             if (prioritizeSelected && !isSelectedStatePlace) continue;
+            if (!prioritizeSelected && seenRegions.has(item.dest.regionName)) continue;
 
             if (item.normal.dot(camDirVec.current) <= 0.16) continue;
+
             projectedVec.current.copy(item.pos).project(camera);
             if (projectedVec.current.z >= 1) continue;
 
             const x = (projectedVec.current.x * 0.5 + 0.5) * size.width;
             const y = (-projectedVec.current.y * 0.5 + 0.5) * size.height;
-            if (x < 40 || x > size.width - 40 || y < 50 || y > size.height - 50) continue;
-
-            // Simple collision avoidance when showing places across multiple states
-            if (!isSelectedStatePlace) {
-              const overlaps = placedBoxes.some(
-                (b) => Math.abs(b.x - x) < 120 && Math.abs(b.y - y) < 28
-              );
-              if (overlaps) continue;
-            }
-            placedBoxes.push({ x, y });
+            if (x < 14 || x > size.width - 14 || y < 38 || y > size.height - 38) continue;
 
             const isFamous = item.dest.fameTier === "Famous";
-            const accentColor = isFamous ? "#f5d061" : "#5eead4";
+            const accentColor = isFamous ? "#d6a457" : "#bf684d";
             const tagText = isFamous ? "FAMOUS" : "RISING";
+
+            ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
+            const nameW = ctx.measureText(item.dest.name).width;
+            ctx.font = '600 7.5px "DM Sans", system-ui, sans-serif';
+            const tagW = ctx.measureText(tagText).width;
+
+            const boxW = Math.ceil(nameW + tagW + 30);
+            const boxH = 20;
+            if (boxW > size.width - 28) continue;
+
+            // Keep the label close to its marker while staying inside the viewport.
+            const preferRight = x < size.width * 0.66;
+            let boxX = preferRight ? x + 12 : x - boxW - 12;
+            if (boxX < 12 || boxX + boxW > size.width - 12) {
+              boxX = THREE.MathUtils.clamp(x - boxW * 0.5, 12, size.width - boxW - 12);
+            }
+            const boxY = THREE.MathUtils.clamp(y - 29, 10, size.height - boxH - 10);
+
+            const bounds: LabelBounds = {
+              left: boxX - 6,
+              right: boxX + boxW + 6,
+              top: boxY - 6,
+              bottom: boxY + boxH + 6,
+            };
+
+            const overlapsLabel = placedBoxes.some(
+              (box) =>
+                bounds.left < box.right + 8 &&
+                bounds.right > box.left - 8 &&
+                bounds.top < box.bottom + 6 &&
+                bounds.bottom > box.top - 6
+            );
+            const labelCoversPin = placedPins.some(
+              (pin) =>
+                pin.x >= bounds.left &&
+                pin.x <= bounds.right &&
+                pin.y >= bounds.top &&
+                pin.y <= bounds.bottom
+            );
+            const pinCoversLabel = placedBoxes.some(
+              (box) =>
+                x >= box.left - 4 &&
+                x <= box.right + 4 &&
+                y >= box.top - 4 &&
+                y <= box.bottom + 4
+            );
+            if (overlapsLabel || labelCoversPin || pinCoversLabel) continue;
+
+            placedBoxes.push(bounds);
+            placedPins.push({ x, y });
+            if (!prioritizeSelected) seenRegions.add(item.dest.regionName);
+            visibleLabels += 1;
 
             ctx.globalAlpha = placesOpacity;
 
-            // Pin circle
+            // Destination pin
             ctx.beginPath();
             ctx.arc(x, y, isSelectedStatePlace ? 4.5 : 3.5, 0, Math.PI * 2);
             ctx.fillStyle = accentColor;
@@ -462,36 +515,27 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             ctx.strokeStyle = "rgba(4, 7, 15, 0.95)";
             ctx.stroke();
 
-            // Place label pill beside pin
-            const labelY = y - (isSelectedStatePlace ? 16 : 13);
-            ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
-            const nameW = ctx.measureText(item.dest.name).width;
-            ctx.font = '600 7.5px "Plus Jakarta Sans", system-ui, sans-serif';
-            const tagW = ctx.measureText(tagText).width;
-
-            const boxW = nameW + tagW + 22;
-            const boxH = 20;
-            const boxX = x - boxW * 0.5;
-            const boxY = labelY - boxH * 0.5;
-
-            ctx.fillStyle = "rgba(5, 8, 16, 0.88)";
+            // Destination label with collision-aware placement
+            ctx.fillStyle = "rgba(20, 43, 34, 0.92)";
             drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 10);
             ctx.fill();
             ctx.strokeStyle = isFamous
-              ? "rgba(245, 208, 97, 0.55)"
-              : "rgba(94, 234, 212, 0.55)";
+              ? "rgba(214, 164, 87, 0.65)"
+              : "rgba(191, 104, 77, 0.65)";
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
-            ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#faf6ea";
-            ctx.fillText(item.dest.name, boxX + 8, labelY + 0.5);
+            ctx.font = '600 10px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = "#fff9ee";
+            ctx.fillText(item.dest.name, boxX + 8, boxY + boxH * 0.5 + 0.5);
 
-            ctx.font = '600 7.5px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 7.5px "DM Sans", system-ui, sans-serif';
             ctx.fillStyle = accentColor;
-            ctx.fillText(tagText, boxX + 14 + nameW, labelY + 0.5);
+            ctx.fillText(tagText, boxX + 14 + nameW, boxY + boxH * 0.5 + 0.5);
+
+            if (visibleLabels >= maxVisibleLabels) break;
           }
         }
 
@@ -509,9 +553,9 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
               activeRegion.feature.properties.type === "Union Territory" ? "UT" : "STATE";
 
             ctx.globalAlpha = 1;
-            ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
             const mainWidth = ctx.measureText(mainText).width;
-            ctx.font = '500 9px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.font = '500 9px "DM Sans", system-ui, sans-serif';
             const badgeWidth = ctx.measureText(badgeText).width;
 
             const pillW = 24 + mainWidth + 10 + badgeWidth + 14;
@@ -519,27 +563,27 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
             const left = px - pillW * 0.5;
             const top = py - pillH * 0.5;
 
-            ctx.fillStyle = "rgba(6, 9, 18, 0.94)";
+            ctx.fillStyle = "rgba(20, 43, 34, 0.96)";
             drawRoundedRectPath(ctx, left, top, pillW, pillH, 13);
             ctx.fill();
 
-            ctx.strokeStyle = "rgba(229, 193, 88, 0.75)";
+            ctx.strokeStyle = "rgba(191, 104, 77, 0.75)";
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.beginPath();
             ctx.arc(left + 13, py, 3, 0, Math.PI * 2);
-            ctx.fillStyle = "#f5d061";
+            ctx.fillStyle = "#d6a457";
             ctx.fill();
 
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
-            ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#faf6ea";
+            ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = "#fff9ee";
             ctx.fillText(mainText, left + 22, py + 0.5);
 
-            ctx.font = '500 9px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.fillStyle = "#d4af37";
+            ctx.font = '500 9px "DM Sans", system-ui, sans-serif';
+            ctx.fillStyle = "#d6a457";
             ctx.fillText(badgeText, left + 22 + mainWidth + 10, py + 0.5);
           }
         }
@@ -631,11 +675,11 @@ export const IndiaStatesLayer = React.memo(function IndiaStatesLayer({
       <group ref={destMarkerGroupRef} visible={false}>
         <mesh>
           <circleGeometry args={DEST_DOT_ARGS} />
-          <meshBasicMaterial color="#ffe58f" />
+          <meshBasicMaterial color="#bf684d" />
         </mesh>
         <mesh ref={destRingMeshRef}>
           <ringGeometry args={DEST_RING_ARGS} />
-          <meshBasicMaterial color="#f5d061" transparent opacity={0.85} depthWrite={false} />
+          <meshBasicMaterial color="#d6a457" transparent opacity={0.85} depthWrite={false} />
         </mesh>
       </group>
     </group>

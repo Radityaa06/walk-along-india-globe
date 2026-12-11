@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import React, {
   Component,
   Suspense,
@@ -17,7 +18,7 @@ import { WalkAlongHUD, type TelemetryDomTargets } from "@/components/ui/WalkAlon
 import { DestinationSearchDrawer } from "@/components/ui/DestinationSearchDrawer";
 import { WebGLFallback } from "@/components/WebGLFallback";
 import { INDIA_CENTER } from "@/lib/geo";
-import { REGION_METADATA } from "@/data/destinations";
+import { slugify } from "@/lib/slugs";
 import type { Destination, IndiaGeoFeature } from "@/types/india";
 
 interface ErrorBoundaryState {
@@ -46,19 +47,37 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
+let webglSupportCache: boolean | null = null;
+
 function detectWebGLSupport(): boolean {
-  if (typeof window === "undefined") return true;
+  if (typeof window === "undefined") return false;
+  if (webglSupportCache !== null) return webglSupportCache;
+
+  let probeContext: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+
   try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") ||
-          canvas.getContext("webgl") ||
-          canvas.getContext("experimental-webgl"))
-    );
+    if (!window.WebGLRenderingContext) {
+      webglSupportCache = false;
+      return webglSupportCache;
+    }
+
+    const probeCanvas = document.createElement("canvas");
+    probeContext = (
+      probeCanvas.getContext("webgl2") ??
+      probeCanvas.getContext("webgl") ??
+      probeCanvas.getContext("experimental-webgl")
+    ) as WebGLRenderingContext | WebGL2RenderingContext | null;
+
+    webglSupportCache = Boolean(probeContext);
   } catch {
-    return false;
+    webglSupportCache = false;
+  } finally {
+    // The support probe is not used for rendering. Release its GPU context
+    // immediately so it cannot compete with React Three Fiber's real canvas.
+    probeContext?.getExtension("WEBGL_lose_context")?.loseContext();
   }
+
+  return webglSupportCache;
 }
 
 const CAMERA_CONFIG = {
@@ -93,7 +112,6 @@ interface GlobeCanvasProps {
   overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   onHoverChange: (name: string | null) => void;
   onSelectRegion: (feature: IndiaGeoFeature) => void;
-  onRegionsLoaded: (features: IndiaGeoFeature[]) => void;
   onTelemetryFrame: (telemetry: CameraTelemetry) => void;
   onUserInteracted: () => void;
   onReady: () => void;
@@ -112,7 +130,6 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
   overlayCanvasRef,
   onHoverChange,
   onSelectRegion,
-  onRegionsLoaded,
   onTelemetryFrame,
   onUserInteracted,
   onReady,
@@ -150,7 +167,6 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
             overlayCanvasRef={overlayCanvasRef}
             onHoverChange={onHoverChange}
             onSelectRegion={onSelectRegion}
-            onRegionsLoaded={onRegionsLoaded}
             onReady={onReady}
           />
           <CameraRig
@@ -170,16 +186,18 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
 function SpaceLoader({ visible }: { visible: boolean }) {
   return (
     <div
-      className={`pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#020308] transition-opacity duration-700 ${
+      className={`pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-center bg-[#f3efe6] transition-opacity duration-700 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="h-12 w-12 animate-pulse rounded-full border border-[#e5c158]/35 bg-[radial-gradient(circle_at_35%_35%,rgba(90,165,255,0.45),rgba(5,10,24,0.95))] shadow-[0_0_40px_rgba(76,168,255,0.25)]" />
-      <p className="mt-5 font-serif text-sm tracking-[0.32em] uppercase text-[#e5c158]/90">
-        WALKABOUT
+      <div className="relative h-14 w-14 animate-pulse rounded-full border border-[#315b49]/25 bg-[radial-gradient(circle_at_35%_35%,rgba(191,104,77,0.38),rgba(49,91,73,0.16))] shadow-[0_0_42px_rgba(49,91,73,0.12)]">
+        <span className="absolute inset-2 rounded-full border border-[#315b49]/20" />
+      </div>
+      <p className="mt-6 font-serif text-2xl tracking-[0.08em] text-[#213b33]">
+        WalkAbout
       </p>
-      <p className="mt-1.5 text-[10px] tracking-[0.22em] uppercase text-zinc-500">
-        Explore India. Your Way.
+      <p className="mt-1.5 text-[10px] font-semibold tracking-[0.22em] uppercase text-[#bf684d]">
+        A little closer to somewhere
       </p>
     </div>
   );
@@ -197,6 +215,8 @@ function computePhaseIndex(progress: number): number {
 }
 
 export function GlobeExperience() {
+  const router = useRouter();
+
   const webglReady = useSyncExternalStore(
     emptySubscribe,
     getClientWebGLSnapshot,
@@ -253,7 +273,6 @@ export function GlobeExperience() {
   const [selectedDestination, setSelectedDestination] = useState<Destination | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [regionsByName, setRegionsByName] = useState<Record<string, IndiaGeoFeature>>({});
 
   const handleHoverChange = useCallback((name: string | null) => {
     telemetryDomRef.current?.setPromptText(
@@ -304,14 +323,6 @@ export function GlobeExperience() {
     }
   }, []);
 
-  const handleRegionsLoaded = useCallback((features: IndiaGeoFeature[]) => {
-    const map: Record<string, IndiaGeoFeature> = {};
-    for (const f of features) {
-      map[f.properties.name] = f;
-    }
-    setRegionsByName(map);
-  }, []);
-
   const setFocus = useCallback((lat: number, lon: number, zoomMin?: number) => {
     focusSeqCounterRef.current += 1;
     focusTargetRef.current = {
@@ -324,51 +335,33 @@ export function GlobeExperience() {
 
   const handleSelectRegion = useCallback(
     (feature: IndiaGeoFeature) => {
-      const name = feature.properties.name;
-      const [lon, lat] = feature.properties.centroid;
-      selectedRegionRef.current = name;
-      selectedDestinationRef.current = null;
-      setSelectedRegion(name);
-      setSelectedDestination(null);
-      setIsSearchOpen(true);
       setHasInteracted(true);
-      setFocus(lat, lon, 0.85);
+      router.push(`/india/${slugify(feature.properties.name)}`);
     },
-    [setFocus]
+    [router]
   );
 
   const handleSelectRegionByName = useCallback(
     (regionName: string | null) => {
-      selectedDestinationRef.current = null;
-      setSelectedDestination(null);
       setHasInteracted(true);
 
       if (!regionName) {
         selectedRegionRef.current = null;
+        selectedDestinationRef.current = null;
         setSelectedRegion(null);
+        setSelectedDestination(null);
         setFocus(INDIA_CENTER.lat, INDIA_CENTER.lon, 0.65);
         return;
       }
 
-      selectedRegionRef.current = regionName;
-      setSelectedRegion(regionName);
-      const feat = regionsByName[regionName];
-      const meta = REGION_METADATA[regionName];
-      if (feat) {
-        const [lon, lat] = feat.properties.centroid;
-        setFocus(lat, lon, 0.85);
-      } else if (meta) {
-        const [lon, lat] = meta.centroid;
-        setFocus(lat, lon, 0.85);
-      }
+      router.push(`/india/${slugify(regionName)}`);
     },
-    [regionsByName, setFocus]
+    [router, setFocus]
   );
 
   const handlePickRegionFromSearch = useCallback(
     (regionName: string) => {
       handleSelectRegionByName(regionName);
-      setIsSearchOpen(true);
     },
     [handleSelectRegionByName]
   );
@@ -452,7 +445,6 @@ export function GlobeExperience() {
             overlayCanvasRef={overlayCanvasRef}
             onHoverChange={handleHoverChange}
             onSelectRegion={handleSelectRegion}
-            onRegionsLoaded={handleRegionsLoaded}
             onTelemetryFrame={handleTelemetryFrame}
             onUserInteracted={handleUserInteracted}
             onReady={handleSceneReady}
