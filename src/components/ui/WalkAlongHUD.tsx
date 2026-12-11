@@ -127,14 +127,14 @@ export function WalkAlongHUD({
       {/* Top Bar */}
       <header className="relative z-10 flex items-start justify-between gap-4 p-5 sm:p-8">
         {/* WalkAbout brand identity */}
-        <div className="pointer-events-auto select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+        <div className="wa-globe-brand pointer-events-auto select-none">
           <div className="flex items-center gap-3">
-            <span className="h-px w-6 bg-gradient-to-r from-[#f5d061] to-transparent" />
-            <span className="text-[10px] font-medium tracking-[0.28em] uppercase text-[#f5d061]">
+            <span className="h-px w-6 bg-gradient-to-r from-[#bf684d] to-transparent" />
+            <span className="wa-brand-accent text-[10px] font-bold tracking-[0.22em] uppercase">
               Explore India
             </span>
           </div>
-          <h1 className="mt-1 font-serif text-xl font-normal tracking-[0.24em] uppercase text-[#faf6ea] sm:text-2xl">
+          <h1 className="mt-1 font-serif text-xl font-normal tracking-[0.24em] uppercase text-[#213b33] sm:text-2xl">
             WALKABOUT
           </h1>
         </div>
@@ -143,10 +143,10 @@ export function WalkAlongHUD({
         {showSpaceSearch && (
           <div
             data-search-overlay="true"
-            className="pointer-events-auto fixed top-1/2 left-1/2 z-30 w-[min(90vw,480px)] -translate-x-1/2 -translate-y-1/2"
+            className="wa-globe-search pointer-events-auto fixed top-1/2 left-1/2 z-30 w-[min(90vw,480px)] -translate-x-1/2 -translate-y-1/2"
           >
             <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[#f5d061]" />
+              <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[#bf684d]" />
               <input
                 type="text"
                 value={searchQuery}
@@ -157,14 +157,14 @@ export function WalkAlongHUD({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Indian states, UTs or destinations..."
                 aria-label="Search Indian states, Union Territories, or destinations"
-                className="w-full rounded-full border border-[#e5c158]/55 bg-[#060912]/88 py-3 pr-10 pl-11 text-xs sm:text-sm text-[#faf6ea] placeholder:text-zinc-300/80 shadow-[0_16px_50px_rgba(0,0,0,0.85)] focus:border-[#f5d061] focus:bg-[#060912]/95 focus:outline-none"
+                className="w-full rounded-full border border-[#315b49]/55 bg-[#060912]/88 py-3 pr-10 pl-11 text-xs sm:text-sm text-[#213b33] placeholder:text-zinc-300/80 shadow-[0_16px_50px_rgba(0,0,0,0.85)] focus:border-[#bf684d] focus:bg-[#060912]/95 focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search query"
-                  className="absolute right-4 text-zinc-400 hover:text-white"
+                  className="absolute right-4 text-zinc-400 hover:text-[#bf684d]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -172,10 +172,10 @@ export function WalkAlongHUD({
             </div>
 
             {showDropdown && (
-              <div className="mt-2.5 max-h-72 overflow-y-auto rounded-2xl border border-[#e5c158]/35 bg-[#060912]/96 p-2 shadow-[0_24px_70px_rgba(0,0,0,0.92)]">
+              <div className="wa-globe-dropdown mt-2.5 max-h-72 overflow-y-auto rounded-2xl p-2">
                 {searchResults.regions.length > 0 && (
                   <div className="mb-1.5">
-                    <div className="px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] uppercase text-[#d4af37]">
+                    <div className="px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] uppercase text-[#bb9251]">
                       States &amp; Union Territories
                     </div>
                     {searchResults.regions.map((region) => (
@@ -188,10 +188,10 @@ export function WalkAlongHUD({
                           setSearchQuery("");
                           setIsInputFocused(false);
                         }}
-                        className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs text-zinc-100 transition hover:bg-[#e5c158]/15 hover:text-[#ffe38e]"
+                        className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs text-zinc-100 transition hover:bg-[#315b49]/15 hover:text-[#1f4236]"
                       >
                         <span className="inline-flex items-center gap-2 font-medium">
-                          <Sparkles className="h-3 w-3 text-[#f5d061]" />
+                          <Sparkles className="h-3 w-3 text-[#bf684d]" />
                           {region.name}
                         </span>
                         <span className="text-[9px] tracking-wider uppercase text-zinc-400">
@@ -204,7 +204,7 @@ export function WalkAlongHUD({
 
                 {searchResults.destinations.length > 0 && (
                   <div>
-                    <div className="px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] uppercase text-[#d4af37]">
+                    <div className="px-2.5 py-1 text-[9px] font-medium tracking-[0.18em] uppercase text-[#bb9251]">
                       Famous &amp; Becoming Famous Places
                     </div>
                     {searchResults.destinations.map((dest) => (
@@ -217,12 +217,12 @@ export function WalkAlongHUD({
                           setSearchQuery("");
                           setIsInputFocused(false);
                         }}
-                        className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs text-zinc-200 transition hover:bg-[#e5c158]/15 hover:text-[#ffe38e]"
+                        className="flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs text-zinc-200 transition hover:bg-[#315b49]/15 hover:text-[#1f4236]"
                       >
                         <span className="inline-flex items-center gap-2 truncate">
                           <MapPin
                             className={`h-3 w-3 shrink-0 ${
-                              dest.fameTier === "Famous" ? "text-[#f5d061]" : "text-teal-300"
+                              dest.fameTier === "Famous" ? "text-[#bf684d]" : "text-[#bf684d]"
                             }`}
                           />
                           <span className="truncate">{dest.name}</span>
@@ -231,7 +231,7 @@ export function WalkAlongHUD({
                           {dest.regionName} ·{" "}
                           <span
                             className={
-                              dest.fameTier === "Famous" ? "text-[#f5d061]" : "text-teal-300"
+                              dest.fameTier === "Famous" ? "text-[#bf684d]" : "text-[#bf684d]"
                             }
                           >
                             {dest.fameTier === "Famous" ? "Famous" : "Rising"}
@@ -259,9 +259,9 @@ export function WalkAlongHUD({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e5c158]/45 bg-[#060912]/88 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#faf6ea] shadow-lg transition hover:border-[#f5d061]"
+              className="wa-globe-control inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#f5d061]" />
+              <MapPin className="h-3.5 w-3.5 text-[#bf684d]" />
               <span>{selectedRegion}</span>
             </button>
           )}
@@ -272,9 +272,9 @@ export function WalkAlongHUD({
               onClick={onResetView}
               aria-label="Zoom out to Earth view"
               title="Zoom out to Earth view"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#050810]/85 text-zinc-100 shadow-lg transition hover:border-[#e5c158]/60 hover:text-[#ffe38e]"
+              className="wa-globe-control flex h-9 w-9 items-center justify-center rounded-full"
             >
-              <Minimize2 className="h-4 w-4 text-[#f5d061]" />
+              <Minimize2 className="h-4 w-4 text-[#bf684d]" />
             </button>
           )}
         </div>
@@ -283,8 +283,8 @@ export function WalkAlongHUD({
       {/* Bottom Telemetry & Scroll/Selection Cue */}
       <footer className="relative z-10 flex items-end justify-between gap-4 p-5 sm:p-8">
         {/* Orbital Telemetry & Altitude Rail */}
-        <div className="pointer-events-auto hidden space-y-2.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:block">
-          <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] uppercase text-[#f5d061]">
+        <div className="wa-globe-telemetry pointer-events-auto hidden space-y-2.5 sm:block">
+          <div className="flex items-center gap-2 text-[10px] font-medium tracking-[0.2em] uppercase text-[#bf684d]">
             <Compass className="h-3 w-3" />
             <span>{activePhase.title}</span>
           </div>
@@ -303,9 +303,9 @@ export function WalkAlongHUD({
                   <span
                     className={`h-[2px] w-9 rounded-full transition-all duration-300 ${
                       active
-                        ? "bg-[#f5d061] shadow-[0_0_8px_rgba(245,208,97,0.75)]"
+                        ? "bg-[#bf684d] shadow-[0_0_8px_rgba(191,104,77,0.5)]"
                         : passed
-                        ? "bg-[#e5c158]/55 group-hover:bg-[#e5c158]/85"
+                        ? "bg-[#315b49]/55 group-hover:bg-[#315b49]/85"
                         : "bg-white/20 group-hover:bg-white/40"
                     }`}
                   />
@@ -331,23 +331,23 @@ export function WalkAlongHUD({
         <div className="mx-auto flex flex-col items-center text-center sm:mx-0">
           {showScrollHint && (
             <div className="flex flex-col items-center gap-2 transition-opacity duration-700">
-              <span className="text-[10px] font-medium tracking-[0.26em] uppercase text-zinc-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              <span className="wa-globe-control rounded-full px-4 py-2 text-[10px] font-bold tracking-[0.2em] uppercase">
                 Scroll to approach India
               </span>
-              <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[#e5c158]/45 bg-[#050810]/80">
-                <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#f5d061]" />
+              <div className="wa-globe-control flex h-7 w-7 items-center justify-center rounded-full">
+                <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#bf684d]" />
               </div>
             </div>
           )}
 
           {showStatePrompt && (
-            <div className="rounded-full border border-[#e5c158]/35 bg-[#050810]/88 px-4 py-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-100 shadow-lg">
+            <div className="wa-globe-control rounded-full px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase">
               <span ref={promptRegionRef}>Select any Indian State or Union Territory</span>
             </div>
           )}
         </div>
 
-        <span ref={mobileAltRef} className="font-mono text-[10px] text-zinc-300 sm:hidden">
+        <span ref={mobileAltRef} className="wa-globe-telemetry font-mono text-[10px] sm:hidden">
           17,800 KM
         </span>
       </footer>

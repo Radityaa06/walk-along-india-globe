@@ -77,10 +77,10 @@ export function StateExplorer({
     (showPlaces ? matchingDestinations.length : 0);
 
   return (
-    <section className="mt-10">
+    <section className="wa-explorer mt-10">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.22em] text-[#d8bd79] uppercase">
+          <p className="wa-kicker text-[10px] font-semibold tracking-[0.22em] uppercase">
             Explore the region
           </p>
           <h2 className="mt-2 font-serif text-3xl text-[#f7f2e7] sm:text-4xl">
@@ -145,7 +145,7 @@ export function StateExplorer({
                 <Link
                   key={city.slug}
                   href={`/india/${stateSlug}/${city.slug}`}
-                  className="group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#172537] via-[#101722] to-[#0a0e17] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#d8bd79]/45 hover:shadow-[0_18px_55px_rgba(0,0,0,0.28)]"
+                  className="wa-card group relative flex min-h-56 flex-col overflow-hidden rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
                 >
                   <div
                     aria-hidden="true"
@@ -171,7 +171,7 @@ export function StateExplorer({
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-white/12 bg-white/[0.02] px-5 py-7">
+            <div className="rounded-2xl border border-dashed border-[#ded8cb] bg-[#fffdf8] px-5 py-7">
               <p className="text-sm text-zinc-200">
                 {cities.length === 0
                   ? `City guides for ${stateName} are being curated.`
@@ -202,7 +202,7 @@ export function StateExplorer({
                 <Link
                   key={destination.id}
                   href={`/places/${destination.id}`}
-                  className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-4 transition hover:border-[#d8bd79]/40 hover:bg-white/[0.045]"
+                  className="wa-card group flex items-start gap-4 rounded-2xl p-4 transition"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d8bd79]/20 bg-[#d8bd79]/8 text-[#d8bd79]">
                     {destination.category === "Spiritual" ? (

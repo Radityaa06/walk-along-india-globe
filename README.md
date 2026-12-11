@@ -13,6 +13,7 @@ The current repository is the **globe and discovery foundation**, not yet the co
 - **Destination focus:** selecting a state from the globe opens its state guide; curated destinations can still be focused on the globe or opened as detail pages.
 - **Compatibility mode:** a searchable state and destination experience remains available when 3D WebGL cannot be used or is interrupted, and state/destination selections route into the same discovery pages.
 - **State → city → place navigation:** state pages are available for all 36 regions; Tamil Nadu has four initial city guides; every curated destination has a detail page.
+- **Terra Atlas visual system:** warm paper surfaces, botanical forest-green actions and map boundaries, terracotta accents, DM Sans / DM Serif Display typography, redesigned discovery cards, search panels, globe HUD, and compatibility mode.
 
 The current destination catalogue is a curated static TypeScript dataset. The discovery routes now include state pages for all 28 states and 8 Union Territories, four initial Tamil Nadu city guides (Thanjavur, Madurai, Tirunelveli, and Ooty), eleven source-linked attraction and excursion guides, five local food guides, ten credited Creative Commons photographs, and detail pages for the curated destination catalogue. A persistent database, live business data, accounts, provider marketplaces, bookings, and payments remain planned work; they should not be mistaken for working features.
 
@@ -36,7 +37,7 @@ npm run build
 
 ## Product roadmap
 
-See [docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md](docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md) for the staged product plan, architecture, data-trust requirements, release gates, and verification checklist. See [docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md](docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md) for the source register and photo licences.
+See [docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md](docs/WALKABOUT_IMPLEMENTATION_ROADMAP.md) for the staged product plan, architecture, data-trust requirements, release gates, and verification checklist. See [docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md](docs/PHASE_2_1_EDITORIAL_SOURCES_AND_IMAGE_CREDITS.md) for the source register and photo licences. See [docs/WALKABOUT_DESIGN_SYSTEM.md](docs/WALKABOUT_DESIGN_SYSTEM.md) for the Terra Atlas palette, typography, and UI rules.
 
 ## Current product decisions
 

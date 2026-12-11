@@ -50,7 +50,7 @@ export default async function StateDiscoveryPage({ params }: StatePageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-[#070a11] text-zinc-100">
+    <main className="wa-page min-h-screen">
       <DiscoveryHeader currentLabel={region.name} />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-7 sm:px-8 sm:pt-10">
@@ -60,7 +60,7 @@ export default async function StateDiscoveryPage({ params }: StatePageProps) {
           <span className="text-zinc-300">{region.name}</span>
         </nav>
 
-        <section className="relative mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#182536] via-[#101823] to-[#0a0e17] px-6 py-9 sm:px-10 sm:py-12">
+        <section className="wa-hero relative mt-6 overflow-hidden rounded-[2rem] border px-6 py-9 sm:px-10 sm:py-12">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/8 bg-white/[0.025]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-44 right-32 h-72 w-72 rounded-full border border-[#d8bd79]/15" />
           <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
@@ -77,19 +77,19 @@ export default async function StateDiscoveryPage({ params }: StatePageProps) {
               </p>
               <Link
                 href="#discover"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#e2c783] px-5 py-3 text-xs font-semibold text-[#17140d] transition hover:bg-[#f0dca9]"
+                className="wa-primary-button mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold"
               >
                 Explore {region.name} <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
             <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div className="wa-card rounded-2xl p-4">
                 <MapPin className="h-4 w-4 text-[#d8bd79]" />
                 <p className="mt-3 text-[10px] tracking-[0.15em] text-zinc-500 uppercase">Capital</p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">{region.capital}</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div className="wa-card rounded-2xl p-4">
                 <Sun className="h-4 w-4 text-[#d8bd79]" />
                 <p className="mt-3 text-[10px] tracking-[0.15em] text-zinc-500 uppercase">Suggested season</p>
                 <p className="mt-1 text-sm font-medium text-zinc-100">{region.bestSeason}</p>
@@ -99,15 +99,15 @@ export default async function StateDiscoveryPage({ params }: StatePageProps) {
         </section>
 
         <section id="discover" className="mt-8 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-2xl font-serif text-[#f5e7c4]">{cities.length}</p>
             <p className="mt-1 text-xs text-zinc-500">City guides currently available</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-2xl font-serif text-[#f5e7c4]">{destinations.length}</p>
             <p className="mt-1 text-xs text-zinc-500">Featured destinations in this region</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-2xl font-serif text-[#f5e7c4]">36</p>
             <p className="mt-1 text-xs text-zinc-500">Indian states and Union Territories in WalkAbout</p>
           </div>

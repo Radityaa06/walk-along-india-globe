@@ -22,7 +22,7 @@ export function EditorialImage({
 }: EditorialImageProps) {
   return (
     <figure className={`min-w-0 ${className}`}>
-      <div className={`relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[#121a25] ${aspectClasses[aspect]}`}>
+      <div className={`relative isolate overflow-hidden rounded-[1.2rem] border border-[#ded8cb] bg-[#e5ebe1] ${aspectClasses[aspect]}`}>
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -33,16 +33,16 @@ export function EditorialImage({
               ? "(max-width: 768px) 100vw, 1200px"
               : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
           }
-          className="object-cover"
+          className="object-cover transition duration-700 ease-out hover:scale-[1.025]"
         />
       </div>
-      <figcaption className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] leading-5 text-zinc-500">
+      <figcaption className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] leading-5 text-[#7b8378]">
         <span>Photo:</span>
         <a
           href={photo.sourceUrl}
           target="_blank"
           rel="noreferrer"
-          className="text-zinc-300 underline decoration-white/25 underline-offset-2 hover:text-[#e8d39a]"
+          className="font-medium text-[#52645a] underline decoration-[#b7c1b2] underline-offset-2 hover:text-[#bf684d]"
         >
           {photo.creator} · Wikimedia Commons
         </a>
@@ -51,7 +51,7 @@ export function EditorialImage({
           href={photo.licenseUrl}
           target="_blank"
           rel="noreferrer"
-          className="underline decoration-white/20 underline-offset-2 hover:text-[#e8d39a]"
+          className="underline decoration-[#b7c1b2] underline-offset-2 hover:text-[#bf684d]"
         >
           {photo.license}
         </a>
