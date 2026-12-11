@@ -58,7 +58,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-[#070a11] text-zinc-100">
+    <main className="wa-page min-h-screen">
       <DiscoveryHeader currentLabel={city.name} />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-7 sm:px-8 sm:pt-10">
@@ -70,7 +70,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
           <span className="text-zinc-300">{city.name}</span>
         </nav>
 
-        <section className="relative mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#24364b] via-[#121d2a] to-[#090d15] p-5 sm:p-9">
+        <section className="wa-hero relative mt-6 overflow-hidden rounded-[2rem] border p-5 sm:p-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-white/10" />
           <div className="relative grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(380px,1.1fr)] lg:items-center">
             <div className="py-3">
@@ -92,15 +92,15 @@ export default async function CityGuidePage({ params }: CityPageProps) {
         </section>
 
         <section className="mt-6 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-[10px] tracking-[0.16em] text-zinc-500 uppercase">State</p>
             <p className="mt-2 text-sm font-medium text-zinc-100">{city.regionName}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-[10px] tracking-[0.16em] text-zinc-500 uppercase">State capital</p>
             <p className="mt-2 text-sm font-medium text-zinc-100">{region?.capital ?? "See state guide"}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+          <div className="wa-card rounded-2xl p-4">
             <p className="text-[10px] tracking-[0.16em] text-zinc-500 uppercase">Suggested regional season</p>
             <p className="mt-2 text-sm font-medium text-zinc-100">{region?.bestSeason ?? "Check local conditions"}</p>
           </div>
@@ -143,7 +143,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
         </section>
 
         <section className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#182537] to-[#0d121b] p-6 sm:p-7">
+          <div className="wa-card rounded-2xl p-6 sm:p-7">
             <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-[#d8bd79] uppercase">
               <MapPin className="h-4 w-4" />
               Plan your visit
@@ -158,7 +158,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
               <span className="rounded-full border border-white/10 px-3 py-1.5 text-[10px] text-zinc-300">Nearby excursions</span>
             </div>
           </div>
-          <aside className="rounded-2xl border border-[#d8bd79]/20 bg-[#d8bd79]/[0.045] p-6">
+          <aside className="wa-card rounded-2xl p-6">
             <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-[#d8bd79] uppercase">
               <Train className="h-4 w-4" />
               Editorial note
@@ -186,7 +186,7 @@ export default async function CityGuidePage({ params }: CityPageProps) {
           {stateDestinations.length > 0 && (
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               {stateDestinations.map((destination) => (
-                <Link key={destination.id} href={`/places/${destination.id}`} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-4 transition hover:border-[#d8bd79]/40 hover:bg-white/[0.045]">
+                <Link key={destination.id} href={`/places/${destination.id}`} className="wa-card group rounded-2xl p-4 transition">
                   <span className="text-[9px] tracking-[0.15em] text-[#d8bd79] uppercase">{destination.category} · {destination.fameTier}</span>
                   <h3 className="mt-2 font-serif text-xl text-[#f7f2e7] group-hover:text-[#e8d39a]">{destination.name}</h3>
                   <p className="mt-1 text-xs leading-5 text-zinc-400">{destination.summary}</p>
