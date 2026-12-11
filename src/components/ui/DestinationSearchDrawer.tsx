@@ -86,14 +86,14 @@ export function DestinationSearchDrawer({
   return (
     <aside
       aria-label="Destination Search"
-      className="fixed inset-x-3 bottom-3 top-auto z-40 flex max-h-[72vh] flex-col overflow-hidden rounded-2xl border border-[#e5c158]/25 bg-[#050810]/95 text-zinc-100 shadow-[0_24px_80px_rgba(0,0,0,0.88)] sm:inset-x-auto sm:right-6 sm:top-20 sm:bottom-6 sm:w-[390px] sm:max-h-none"
+      className="wa-drawer fixed inset-x-3 bottom-3 top-auto z-40 flex max-h-[78vh] flex-col overflow-hidden rounded-[1.5rem] border text-[#213b33] sm:inset-x-auto sm:right-6 sm:top-20 sm:bottom-6 sm:w-[410px] sm:max-h-none"
     >
       {/* Header */}
       <div className="border-b border-white/10 px-5 pt-5 pb-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full border border-[#e5c158]/40 bg-[#e5c158]/10 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#f5d061]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#315b49]/40 bg-[#315b49]/10 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.16em] uppercase text-[#bf684d]">
                 <Sparkles className="h-2.5 w-2.5" />
                 {regionMeta ? regionMeta.type : "All India · 36 Regions"}
               </span>
@@ -101,14 +101,14 @@ export function DestinationSearchDrawer({
                 <button
                   type="button"
                   onClick={() => onSelectRegionByName(null)}
-                  className="text-[11px] text-zinc-400 underline-offset-4 hover:text-[#f5d061] hover:underline"
+                  className="text-[11px] text-zinc-400 underline-offset-4 hover:text-[#bf684d] hover:underline"
                 >
                   All Regions
                 </button>
               )}
             </div>
 
-            <h2 className="mt-2 font-serif text-2xl font-normal tracking-wide text-[#faf6ea]">
+            <h2 className="mt-2 font-serif text-2xl font-normal tracking-wide text-[#213b33]">
               {regionMeta ? regionMeta.name : "Discover India"}
             </h2>
           </div>
@@ -117,7 +117,7 @@ export function DestinationSearchDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close destination search"
-            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 transition hover:border-[#e5c158]/40 hover:text-white"
+            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-zinc-400 transition hover:border-[#315b49]/40 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -132,7 +132,7 @@ export function DestinationSearchDrawer({
               </span>
               <span>
                 Best Season:{" "}
-                <strong className="font-medium text-[#e5c158]">{regionMeta.bestSeason}</strong>
+                <strong className="font-medium text-[#315b49]">{regionMeta.bestSeason}</strong>
               </span>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function DestinationSearchDrawer({
 
         {/* Search Input */}
         <div className="relative mt-4">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#d4af37]" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#bb9251]" />
           <input
             type="text"
             value={query}
@@ -155,7 +155,7 @@ export function DestinationSearchDrawer({
                 ? `Search destinations in ${selectedRegion}...`
                 : "Search state, UT, mountain, coast, or heritage..."
             }
-            className="w-full rounded-xl border border-white/12 bg-white/[0.04] py-2.5 pr-9 pl-9 text-xs text-white placeholder:text-zinc-500 focus:border-[#e5c158]/60 focus:bg-white/[0.06] focus:outline-none"
+            className="w-full rounded-xl border border-white/12 bg-white/[0.04] py-2.5 pr-9 pl-9 text-xs text-white placeholder:text-zinc-500 focus:border-[#315b49]/60 focus:bg-white/[0.06] focus:outline-none"
           />
           {query && (
             <button
@@ -181,9 +181,9 @@ export function DestinationSearchDrawer({
                 className={`rounded-full px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase transition ${
                   active
                     ? tier === "Becoming Famous"
-                      ? "border border-teal-400/60 bg-teal-400/15 text-teal-200"
-                      : "border border-[#f5d061]/60 bg-[#e5c158]/20 text-[#ffe38e]"
-                    : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-zinc-200"
+                      ? "wa-filter-active border border-[#315b49]/30 bg-[#dfe7dc] text-[#1f4236]"
+                      : "wa-filter-active border border-[#315b49]/30 bg-[#dfe7dc] text-[#1f4236]"
+                    : "border border-[#ded8cb] bg-[#f9f6ef] text-[#6e766d] hover:border-[#bf684d] hover:text-[#213b33]"
                 }`}
               >
                 {tier}
@@ -203,7 +203,7 @@ export function DestinationSearchDrawer({
                 onClick={() => setActiveCategory(category)}
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase transition ${
                   active
-                    ? "border border-[#f5d061]/60 bg-[#e5c158]/20 text-[#ffe38e]"
+                    ? "border border-[#bf684d]/60 bg-[#315b49]/20 text-[#1f4236]"
                     : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-zinc-200"
                 }`}
               >
@@ -228,7 +228,7 @@ export function DestinationSearchDrawer({
                   key={r.name}
                   type="button"
                   onClick={() => onSelectRegionByName(r.name)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5c158]/30 bg-[#e5c158]/10 px-2.5 py-1 text-[11px] text-[#f7df94] transition hover:border-[#f5d061] hover:bg-[#e5c158]/20"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#315b49]/30 bg-[#315b49]/10 px-2.5 py-1 text-[11px] text-[#213b33] transition hover:border-[#bf684d] hover:bg-[#315b49]/20"
                 >
                   <Compass className="h-3 w-3" />
                   {r.name}
@@ -243,7 +243,7 @@ export function DestinationSearchDrawer({
           <div className="space-y-2 pb-1">
             <div className="flex items-center justify-between text-[10px] font-medium tracking-[0.16em] uppercase text-zinc-400">
               <span>28 States &amp; 8 Union Territories</span>
-              <span className="text-[#d4af37]">Tap to Focus</span>
+              <span className="text-[#bb9251]">Tap to Focus</span>
             </div>
             <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto pr-1">
               {allRegions.map((r) => (
@@ -251,7 +251,7 @@ export function DestinationSearchDrawer({
                   key={r.name}
                   type="button"
                   onClick={() => onSelectRegionByName(r.name)}
-                  className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-zinc-300 transition hover:border-[#e5c158]/50 hover:bg-[#e5c158]/10 hover:text-[#f5d061]"
+                  className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-zinc-300 transition hover:border-[#315b49]/50 hover:bg-[#315b49]/10 hover:text-[#bf684d]"
                 >
                   {r.name}
                 </button>
@@ -284,30 +284,30 @@ export function DestinationSearchDrawer({
                   onClick={() => onSelectDestination(dest)}
                   className={`group w-full rounded-xl border p-3.5 text-left transition ${
                     isSelected
-                      ? "border-[#f5d061]/70 bg-[#e5c158]/12 shadow-[0_0_25px_rgba(229,193,88,0.12)]"
-                      : "border-white/10 bg-white/[0.025] hover:border-[#e5c158]/40 hover:bg-white/[0.05]"
+                      ? "border-[#bf684d]/70 bg-[#315b49]/12 shadow-[0_0_25px_rgba(229,193,88,0.12)]"
+                      : "border-white/10 bg-white/[0.025] hover:border-[#315b49]/40 hover:bg-white/[0.05]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#e5c158]">
+                      <div className="flex items-center gap-1.5 text-[10px] tracking-[0.14em] uppercase text-[#315b49]">
                         <span
                           className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold tracking-wider ${
                             dest.fameTier === "Famous"
-                              ? "bg-[#e5c158]/20 text-[#ffe38e]"
-                              : "bg-teal-400/15 text-teal-300"
+                              ? "bg-[#315b49]/20 text-[#1f4236]"
+                              : "bg-[#f4e4dc] text-[#bf684d]"
                           }`}
                         >
                           {dest.fameTier}
                         </span>
                         <span>{dest.category}</span>
                       </div>
-                      <h3 className="mt-1 font-serif text-base text-[#faf6ea] group-hover:text-[#ffe38e]">
+                      <h3 className="mt-1 font-serif text-base text-[#213b33] group-hover:text-[#1f4236]">
                         {dest.name}
                       </h3>
                     </div>
                     <span className="mt-0.5 inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 px-2 py-0.5 text-[10px] text-zinc-300">
-                      <Mountain className="h-2.5 w-2.5 text-[#d4af37]" />
+                      <Mountain className="h-2.5 w-2.5 text-[#bb9251]" />
                       {dest.elevation}
                     </span>
                   </div>
@@ -316,10 +316,10 @@ export function DestinationSearchDrawer({
 
                   <div className="mt-2.5 flex items-center justify-between text-[10px] text-zinc-400">
                     <span className="inline-flex items-center gap-1 font-mono">
-                      <MapPin className="h-3 w-3 text-[#d4af37]" />
+                      <MapPin className="h-3 w-3 text-[#bb9251]" />
                       {dest.lat.toFixed(2)}°N, {dest.lon.toFixed(2)}°E
                     </span>
-                    <span className="inline-flex items-center gap-1 font-medium text-[#f5d061] opacity-80 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1 font-medium text-[#bf684d] opacity-80 group-hover:opacity-100">
                       Locate on Globe
                       <ArrowUpRight className="h-3 w-3" />
                     </span>
